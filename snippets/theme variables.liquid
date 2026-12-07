@@ -1,0 +1,16 @@
+{% style %}
+    {{ settings.body_font | font_face: font_display:"swap" }}
+    {{ settings.heading_font | font_face: font_display:"swap" }}
+  :root{
+    --font-sze: {{ setting.font_size | divided_by: 16.0 | append:
+   " rem "}};
+    --page-padding: {{ setting.page_padding }} px;
+    --page-padding-desktop: {{ setting.page_padding_desktop }} px;
+    --body-font: {{ setting.body_font.family }}, {{ settings.body_font.fallback_families }};
+    --heading-font: {{ settings.heading_font.family }}, {{ settings.heading_font.fallback_families  }}
+    --body-font-style: {{ setting.body_font.style }}
+    --body-font-weight: {{ setting.body_font.weight }},
+    --heading-font-style: {{ settings.heading_font.style }},
+    --heading-font-weight: {{ settings.heading_font.weight }}
+  }
+{% endstyle %}
