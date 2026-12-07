@@ -1,0 +1,16 @@
+{
+    "sections": {
+        "main": {
+            "type": "header",
+            "setting": {}
+        },
+        "hero-banner": {
+            "type": "hero-banner",
+            "setting": {}
+        }
+    },
+    "order": [
+        "main",
+        "hero-banner"
+    ]
+}
