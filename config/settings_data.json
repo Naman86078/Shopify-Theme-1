@@ -1,18 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-    "current": {
-        "page_width": 1000,
-        "page_padding": 16,
-        "page_padding_desktop": 80,
-        "body_font": "inter_n4",
-        "heading_font": "poppins_n7"
-    },
-    "presets": {
-        "Default": {
-            "page_width": 1000,
-            "page_padding": 16,
-            "page_padding_desktop": 80,
-            "body_font": "inter_n4",
-            "heading_font": "poppins_n7"
-        }
+  "current": {
+    "page_width": 1680,
+    "page_padding": 24,
+    "page_padding_desktop": 100,
+    "body_font": "comfortaa_n4",
+    "heading_font": "covered_by_your_grace_n4",
+    "content_for_index": []
+  },
+  "presets": {
+    "Default": {
+      "page_width": 1000,
+      "page_padding": 16,
+      "page_padding_desktop": 80,
+      "body_font": "inter_n4",
+      "heading_font": "poppins_n7"
     }
+  }
 }

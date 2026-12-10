@@ -1,20 +1,32 @@
 <!DOCTYPE html>
 <html lang="eng">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>GamingVoult</title>
-        {{ content_for_header }}
-    </head>
-    <body>
-        <header>
-            <p>GamingVoult. Dive into the world of gaming</p>
-        </header>
-        <main>
-            {{  content_for_layout   }} 
-        </main>
-        <footer>
-            <p>Copyright 2026 GamingVoult</p>
-        </footer>
-    </body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamingVoult</title>
+    {{ content_for_header }}
+</head>
+
+<body>
+    <header>
+        <p>GamingVoult. Dive into the world of gaming</p>
+    </header>
+    <main>
+        {{ content_for_layout }}
+
+        <details>
+            <summary>
+                Home
+            </summary>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Excepturi culpa dolorum necessitatibus similique?
+            Asperiores corrupti distinctio vero. Eum excepturi ad, explicabo sed accusamus distinctio dignissimos
+            voluptate vitae recusandae ipsa dolorum!
+        </details>
+    </main>
+    <footer>
+        <p>Copyright 2026 GamingVoult</p>
+    </footer>
+</body>
+
 </html>
