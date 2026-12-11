@@ -8,18 +8,18 @@
         {% if link.links != blank %}
           <li>
             <details class="dropdown-list">
-              <summary>
+              <summary class="flex-between">
                 {{ link.title }}
-                <span>icon</span>
+                {% render 'icons', icon_name: 'chevron-down', icon_size: 10, icon_stroke: 2 %}
               </summary>
               <ul class="sub-menu">
                 {% for child in link.links %}
                   {% if child.links != blank %}
                     <li>
                       <details class="dropdown-list dropdown-list-nested ">
-                        <summary>
+                        <summary class="flex-between">
                           {{ child.title }}
-                          <span>icon</span>
+                          {% render 'icons', icon_name: 'chevron-right', icon_size: 10, icon_stroke: 2 %}
                         </summary>
                         <ul class="sub-menu sub-menu--flyout">
                           {% for grand_child in child.links %}

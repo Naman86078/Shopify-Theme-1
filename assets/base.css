@@ -8,6 +8,13 @@
     margin: 0;
 }
 
+*:focus-visible {
+    outline: 2px solid orange;
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+
 html {
     box-sizing: border-box;
     font-size: 100%;
@@ -41,8 +48,7 @@ canvas {
     max-width: 100%
 }
 
-img,
-svg {
+img {
     width: 100%;
     height: auto;
 }
@@ -100,6 +106,18 @@ summary::-webkit-details-marker {
     gap: 10px
 }
 
+.flex-between {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-between svg {
+    flex-shrink: 0;
+}
+
+
 .dropdown-list {
     position: relative;
 }
@@ -108,6 +126,7 @@ summary::-webkit-details-marker {
     position: absolute;
     top: 100%;
     left: 0;
+    width: max-content;
     background-color: #1a1a1a;
     color: white;
     max-width: 12.5rem;
