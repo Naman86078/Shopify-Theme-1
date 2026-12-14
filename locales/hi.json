@@ -1,0 +1,18 @@
+{
+  "general": {
+    "welcome_message": "अपने खुद के गेमिंग वर्ल्ड में आपका स्वागत है"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "कार्ट में जोड़ें",
+      "quantity": "मात्रा",
+      "sold_out": "सोल्ड आउट"
+    }
+  },
+  "cart": {
+    "general": {
+      "cart_title": "आपकी कार्ट",
+      "empty": "आपकी कार्ट खाली है"
+    }
+  }
+}

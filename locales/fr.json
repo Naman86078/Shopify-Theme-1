@@ -1,0 +1,18 @@
+{
+  "general": {
+    "welcome_message": "Bienvenue dans VOTRE PROPRE MONDE DE JEU"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Ajouter au panier",
+      "quantity": "Quantité",
+      "sold_out": "Épuisé"
+    }
+  },
+  "cart": {
+    "general": {
+      "cart_title": "Votre panier",
+      "empty": "Votre panier est vide"
+    }
+  }
+}

@@ -2,6 +2,26 @@
   assign menu = section.settings.menu
 -%}
 <div class="page-width">
+  <button type="button" class="mobile-menu-toggle" aria-expanded="false" aria-label="Toggle navigation">
+    {% render 'icons', icon_name: 'list', icon_size: 24, icon_stroke: 2 %}
+  </button>
+  <div>
+    {% form 'localization' %}
+      <select name="language_code">
+        {% for language in localization.available_languages %}
+          <option
+            value="{{ language.iso_code }}"
+            {% if language.iso_code == localization.language.iso_code %}
+              selected
+            {% endif %}
+          >
+            {{ language.endonym_name }}
+          </option>
+        {% endfor %}
+      </select>
+      <button type="submit">Change language</button>
+    {% endform %}
+  </div>
   <nav class="primary-navigation">
     <ul class="menu flex-wrap">
       {% for link in menu.links %}
@@ -46,6 +66,14 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const primaryNav = document.querySelector('.primary-navigation');
+    const menuToggle = document.querySelector('.mobile-menu-toggle');
+
+    if (menuToggle && primaryNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = primaryNav.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    }
 
     if (primaryNav) {
       function closeAllDropdowns() {
@@ -55,13 +83,22 @@
         });
       }
 
+      function closeMobileMenu() {
+        primaryNav.classList.remove('is-open');
+        menuToggle?.setAttribute('aria-expanded', 'false');
+      }
+
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         closeAllDropdowns();
+        closeMobileMenu();
       });
 
       document.addEventListener('click', (e) => {
-        if (!primaryNav.contains(e.target)) closeAllDropdowns();
+        if (!primaryNav.contains(e.target) && !menuToggle?.contains(e.target)) {
+          closeAllDropdowns();
+          closeMobileMenu();
+        }
       });
     }
   });
