@@ -16,19 +16,19 @@
         "caption_9XCxpf": {
           "type": "caption",
           "settings": {
-            "caption": "Caption-Eyebrow Text"
+            "caption": "<p>Caption-Eyebrow Text</p>"
           }
         },
         "heading_TFYwy9": {
           "type": "heading",
           "settings": {
-            "heading": "Your awesome heading text goes here."
+            "heading": "<p>Your awesome heading text goes here.</p>"
           }
         },
         "sub_heading_GYXKXU": {
           "type": "sub_heading",
           "settings": {
-            "sub_heading": "This is the place to enter a relevant sub-heading text."
+            "sub_heading": "<p>This is the place to enter a relevant sub-heading text.</p>"
           }
         },
         "description_rhpUbU": {

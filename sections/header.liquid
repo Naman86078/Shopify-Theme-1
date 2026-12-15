@@ -5,7 +5,7 @@
   <div class="header__inner page-width flex-between">
     <div class="language-selector">
       {% form 'localization' %}
-        <select name="language_code">
+        <select name="language_code" onchange="this.form.submit()">
           {% for language in localization.available_languages %}
             <option
               value="{{ language.iso_code }}"
@@ -17,8 +17,6 @@
             </option>
           {% endfor %}
         </select>
-
-        <button type="submit">Change language</button>
       {% endform %}
     </div>
     <nav class="primary-navigation small-hide" aria-label="Primary navigation">
