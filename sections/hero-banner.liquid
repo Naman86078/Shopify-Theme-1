@@ -8,7 +8,7 @@
 <div class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}">
   <div class="hero-banner__image image-wrapper">
     {% if banner != blank %}
-      {{ banner | image_url: width: 1000 | image_tag }}
+      {{ banner | image_url: width: 1920 | image_tag }}
     {% else %}
       {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {% endif %}
@@ -45,7 +45,7 @@
       "type": "checkbox",
       "id": "full_width_section",
       "label": "Full width section",
-      "default": false
+      "default": true
     }
   ],
   "presets": [
@@ -54,7 +54,7 @@
       "settings": {
         "heading_text": "This is your awesome heading",
         "description_text": "This is your awesome explainer text.",
-        "full_width_section": false
+        "full_width_section": true
       }
     }
   ]
