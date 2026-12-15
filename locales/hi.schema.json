@@ -1,14 +1,15 @@
 {
   "sections": {
     "richtext": {
-      "name": "Richtext"
+      "name": "रिच टेक्स्ट"
     },
+
     "general": {
-      "color": "Color",
-      "spacing": "Spacing",
-      "padding_top": "Padding top",
-      "padding_bottom": "Padding bottom",
-      "full_width_section": "Enable full width"
+      "color": "रंग",
+      "spacing": "स्पेसिंग",
+      "padding_top": "ऊपर की पैडिंग",
+      "padding_bottom": "नीचे की पैडिंग",
+      "full_width_section": "फुल विड्थ सक्षम करें"
     }
   }
 }

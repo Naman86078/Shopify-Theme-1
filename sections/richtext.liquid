@@ -4,11 +4,9 @@
     --padding-top: {{ section.settings.padding_top }}rem;
     --padding-bottom: {{ section.settings.padding_bottom }}rem;
     --padding-inner: {{ section.settings.padding_inner }}rem;
-    --section-bg: {{ section.setting.section_bg }};
-    --inner-bg: {{ section.setting.inner_bg }};
   "
 >
-  <div class="richtext__inner page-width">
+  <div class="color-scheme color-{{ section.settings.inner_bg.id }} richtext__inner page-width">
     <div class="richtext__content">
       <h1>{{ 'general.welcome_message' | t }}</h1>
       {% for block in section.blocks %}
@@ -22,9 +20,9 @@
               {% if block.settings.heading != blank %}
                 <h2>{{ block.settings.heading }}</h2>
               {% endif %}
-            {% when 'sub-heading' %}
-              {% if block.settings['sub-heading'] != blank %}
-                <h4>{{ block.settings['sub-heading'] }}</h4>
+            {% when 'sub_heading' %}
+              {% if block.settings.sub_heading != blank %}
+                <h4>{{ block.settings.sub_heading }}</h4>
               {% endif %}
             {% when 'description' %}
               {% if block.settings.description != blank %}
@@ -60,42 +58,18 @@
       "content": "t:sections.general.color"
     },
     {
-      "type": "color",
-      "id": "section_tag",
+      "type": "color_scheme",
+      "id": "section_bg",
       "label": "Section background",
-      "default": "#000000",
-      "info": "Full bleed Background"
+      "default": "scheme-1",
+      "info": "Full bleed background color"
     },
     {
-      "type": "color",
+      "type": "color_scheme",
       "id": "inner_bg",
       "label": "Inner content background",
-      "default": "#fff",
+      "default": "scheme-2",
       "info": "Inner container background color"
-    },
-    {
-      "type": "color",
-      "id": "button_bg_primay",
-      "label": "Primary button background color",
-      "default": "#fff"
-    },
-    {
-      "type": "color",
-      "id": "button_bg_secondary",
-      "label": "Secondary button background color",
-      "default": "#fff"
-    },
-    {
-      "type": "color",
-      "id": "button_text_primay",
-      "label": "Primary button text color",
-      "default": "#fff"
-    },
-    {
-      "type": "color",
-      "id": "button_text_secondary",
-      "label": "Secondary button text color",
-      "default": "#fff"
     },
     {
       "type": "header",
@@ -130,84 +104,89 @@
       "step": 1,
       "unit": "rem",
       "default": 3,
-      "info": "Padding top and bottom forr the inner container"
+      "info": "Padding top and bottom for the inner container"
     }
   ],
   "blocks": [
     {
       "type": "caption",
       "name": "Caption",
+      "limit": 1,
       "settings": [
         {
-          "type": "richtext",
+          "type": "text",
           "id": "caption",
           "label": "Caption",
-          "default": "<p>Caption-Eyebrow text</p>"
+          "default": "Caption-Eyebrow Text"
         }
       ]
     },
     {
       "type": "heading",
       "name": "Heading",
+      "limit": 1,
       "settings": [
         {
-          "type": "richtext",
+          "type": "text",
           "id": "heading",
           "label": "Heading",
-          "default": "<p>Gaming Bring people together.</p>"
+          "default": "Your awesome heading text goes here."
         }
       ]
     },
     {
-      "type": "sub-heading",
-      "name": "Sub-Heading",
+      "type": "sub_heading",
+      "name": "Sub-heading",
+      "limit": 1,
       "settings": [
         {
-          "type": "richtext",
-          "id": "sub-heading",
-          "label": "sub-Heading",
-          "default": "<p>-Lisa Su.</p>"
+          "type": "textarea",
+          "id": "sub_heading",
+          "label": "Sub-heading",
+          "default": "This is the place to enter a relevant sub-heading text."
         }
       ]
     },
     {
       "type": "description",
       "name": "Description",
+      "limit": 1,
       "settings": [
         {
           "type": "richtext",
           "id": "description",
           "label": "Description",
-          "default": "<p>GET INTO THE WORLD OF GAMING</p>"
+          "default": "<p>This is your changes to pursuade your customers by explaining them about the heading.</p>"
         }
       ]
     },
     {
       "type": "buttons",
       "name": "Buttons",
+      "limit": 1,
       "settings": [
         {
           "type": "text",
           "id": "primary_btn_text",
           "label": "Primary btn text",
-          "default": "SHOP NOW"
+          "default": "Shop now"
         },
         {
           "type": "text",
           "id": "secondary_btn_text",
           "label": "Secondary btn text",
-          "default": "EXPLORE YOUR GAMING "
+          "default": "Learn more"
         },
         {
           "type": "url",
           "id": "primary_btn_link",
-          "label": "Primary btn link",
+          "label": "Primary button link",
           "default": "/collections/all"
         },
         {
           "type": "url",
           "id": "secondary_btn_link",
-          "label": "Secondary btn link",
+          "label": "Secondary button link",
           "default": "/collections/all"
         }
       ]
@@ -224,7 +203,7 @@
           "type": "heading"
         },
         {
-          "type": "sub-heading"
+          "type": "sub_heading"
         },
         {
           "type": "description"

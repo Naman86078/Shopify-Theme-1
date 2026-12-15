@@ -1,25 +1,68 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "hero-banner": {
+    "hero_banner_gCyNDx": {
       "type": "hero-banner",
+      "disabled": true,
+      "name": "Hero banner",
       "settings": {
-        "banner": "shopify://shop_images/698583.png",
         "heading_text": "This is your awesome heading",
-        "description_text": "This is your awesome description heading",
-        "full_width_section": false
+        "description_text": "This is your awesome explainer text.",
+        "full_width_section": true
+      }
+    },
+    "richtext_YUDRBD": {
+      "type": "richtext",
+      "blocks": {
+        "caption_9XCxpf": {
+          "type": "caption",
+          "settings": {
+            "caption": "Caption-Eyebrow Text"
+          }
+        },
+        "heading_TFYwy9": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your awesome heading text goes here."
+          }
+        },
+        "sub_heading_GYXKXU": {
+          "type": "sub_heading",
+          "settings": {
+            "sub_heading": "This is the place to enter a relevant sub-heading text."
+          }
+        },
+        "description_rhpUbU": {
+          "type": "description",
+          "settings": {
+            "description": "<p>This is your changes to pursuade your customers by explaining them about the heading.</p>"
+          }
+        },
+        "buttons_tPNdX6": {
+          "type": "buttons",
+          "settings": {
+            "primary_btn_text": "Shop now",
+            "secondary_btn_text": "Learn more",
+            "primary_btn_link": "shopify://collections/all",
+            "secondary_btn_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "caption_9XCxpf",
+        "heading_TFYwy9",
+        "sub_heading_GYXKXU",
+        "description_rhpUbU",
+        "buttons_tPNdX6"
+      ],
+      "name": "t:sections.richtext.name",
+      "settings": {
+        "section_bg": "scheme-1",
+        "inner_bg": "scheme-2",
+        "padding_top": 3,
+        "padding_bottom": 3,
+        "padding_inner": 3
       }
     }
   },
-  "order": [
-    "hero-banner"
-  ]
+  "order": ["hero_banner_gCyNDx", "richtext_YUDRBD"]
 }

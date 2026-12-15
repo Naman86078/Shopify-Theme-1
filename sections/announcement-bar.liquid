@@ -1,3 +1,20 @@
-<div class="annoucement-bar page-width">
-  <p>Welcome to world of GAMING TECH</p>
+<div class="color-scheme color-{{ section.settings.color_scheme.id }} announcement-bar py-2 text-center">
+  <div class="announcement-bar__inner page-width">
+    <p>This is the the announcement-bar</p>
+  </div>
 </div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

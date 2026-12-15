@@ -1,14 +1,15 @@
 {
   "sections": {
     "richtext": {
-      "name": "Richtext"
+      "name": "Texte enrichi"
     },
+
     "general": {
-      "color": "Color",
-      "spacing": "Spacing",
-      "padding_top": "Padding top",
-      "padding_bottom": "Padding bottom",
-      "full_width_section": "Enable full width"
+      "color": "Couleur",
+      "spacing": "Espacement",
+      "padding_top": "Marge intérieure supérieure",
+      "padding_bottom": "Marge intérieure inférieure",
+      "full_width_section": "Activer la pleine largeur"
     }
   }
 }

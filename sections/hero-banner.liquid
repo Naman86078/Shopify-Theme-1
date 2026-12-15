@@ -1,16 +1,16 @@
 {%- liquid
-  assign full_width = section.settings.full_width_section
+  assign full_width_section = section.settings.full_width_section
   assign banner = section.settings.banner
   assign heading_text = section.settings.heading_text
-  assign description_text = section.setting.description_text
+  assign description_text = section.settings.description_text
 -%}
 
-<div class="hero-banner{% if full_width_section  %} page-width--full{% endif %}">
+<div class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}">
   <div class="hero-banner__image image-wrapper">
     {% if banner != blank %}
       {{ banner | image_url: width: 1000 | image_tag }}
     {% else %}
-      {{ ' hero-apparel-1 ' | placeholder_svg_tag }}
+      {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {% endif %}
   </div>
   <div class="hero-banner__text">
@@ -21,7 +21,8 @@
 
 {% schema %}
 {
-  "name": "Hero Banner",
+  "name": "Hero banner",
+  "tag": "section",
   "settings": [
     {
       "type": "image_picker",
@@ -38,7 +39,7 @@
       "type": "textarea",
       "id": "description_text",
       "label": "Description text",
-      "default": "This is your awesome description heading"
+      "default": "This is your awesome explainer text."
     },
     {
       "type": "checkbox",
@@ -49,7 +50,12 @@
   ],
   "presets": [
     {
-      "name": "Hero Banner"
+      "name": "Hero banner",
+      "settings": {
+        "heading_text": "This is your awesome heading",
+        "description_text": "This is your awesome explainer text.",
+        "full_width_section": false
+      }
     }
   ]
 }
