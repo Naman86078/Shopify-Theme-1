@@ -1,1 +1,156 @@
-<p>This is footer section</p>
+<div class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-footer">
+  <div class="gv-footer__inner page-width">
+    <div class="gv-footer__grid">
+      <div class="gv-footer__brand">
+        <a href="{{ routes.root_url }}" class="gv-footer__logo">{{ shop.name | escape }}</a>
+        {% if section.settings.brand_description != blank %}
+          <p class="gv-footer__desc">{{ section.settings.brand_description | escape }}</p>
+        {% endif %}
+      </div>
+
+      {% for block in section.blocks %}
+        <div class="gv-footer__col" {{ block.shopify_attributes }}>
+          {% if block.settings.heading != blank %}
+            <h3 class="gv-footer__heading">{{ block.settings.heading | escape }}</h3>
+          {% endif %}
+          {% if block.settings.menu != blank %}
+            <ul class="gv-footer__links">
+              {% for link in block.settings.menu.links %}
+                <li>
+                  <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      {% if section.settings.show_newsletter %}
+        <div class="gv-footer__newsletter">
+          {% if section.settings.newsletter_heading != blank %}
+            <h3 class="gv-footer__heading">{{ section.settings.newsletter_heading | escape }}</h3>
+          {% endif %}
+          {% form 'customer', class: 'gv-footer__form' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <div class="gv-footer__input-group">
+              <input
+                type="email"
+                name="contact[email]"
+                value="{{ form.email }}"
+                placeholder="Enter your email"
+                aria-label="Email address"
+                required
+              >
+              <button type="submit" class="btn btn-primary">Join</button>
+            </div>
+            {% if form.posted_successfully? %}
+              <p class="gv-footer__status">Subscribed successfully.</p>
+            {% elsif form.errors %}
+              <p class="gv-footer__status">{{ form.errors | default_errors }}</p>
+            {% endif %}
+          {% endform %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="gv-footer__bottom">
+      <p>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name | escape }}. {{ section.settings.copyright_text | escape }}
+      </p>
+      <div class="gv-footer__actions">
+        {% if section.settings.show_language_selector and localization.available_languages.size > 1 %}
+          <div class="language-selector">
+            {% form 'localization' %}
+              <select name="language_code" aria-label="Language" onchange="this.form.submit()">
+                {% for language in localization.available_languages %}
+                  <option
+                    value="{{ language.iso_code }}"
+                    {% if language.iso_code == localization.language.iso_code %}
+                      selected
+                    {% endif %}
+                  >
+                    {{ language.endonym_name }}
+                  </option>
+                {% endfor %}
+              </select>
+            {% endform %}
+          </div>
+        {% endif %}
+        {% if shop.enabled_payment_types.size > 0 %}
+          <ul class="gv-footer__payments" aria-label="Payment methods">
+            {% for type in shop.enabled_payment_types %}
+              <li>{{ type | payment_type_svg_tag }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% comment %} Schema Started {% endcomment %}
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_description",
+      "label": "Brand description",
+      "default": "Precision gaming gear engineered for speed, comfort, and competitive play."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "Show newsletter signup",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_language_selector",
+      "label": "Show language selector",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "Newsletter heading",
+      "default": "Join the squad"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright suffix",
+      "default": "All rights reserved."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

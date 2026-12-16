@@ -1,0 +1,148 @@
+<section
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-contact"
+  style="
+    --padding-top: {{ section.settings.padding_top }}rem;
+    --padding-bottom: {{ section.settings.padding_bottom }}rem;
+  "
+>
+  <div class="gv-contact__inner page-width">
+    <div class="gv-contact__header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="gv-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1>{{ section.settings.heading | escape }}</h1>
+      {% else %}
+        <h1>{{ page.title | escape }}</h1>
+      {% endif %}
+      {% if section.settings.description != blank %}
+        <p class="gv-contact__desc">{{ section.settings.description | escape }}</p>
+      {% endif %}
+    </div>
+
+    <div class="gv-contact__card">
+      {% form 'contact', class: 'gv-contact__form' %}
+        {% if form.posted_successfully? %}
+          <div class="gv-contact__alert gv-contact__alert--success" role="status">
+            Thanks for contacting us. We will get back to you soon.
+          </div>
+        {% elsif form.errors %}
+          <div class="gv-contact__alert gv-contact__alert--error" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+
+        <div class="gv-contact__row">
+          <div class="gv-contact__field">
+            <label for="ContactForm-name">Name</label>
+            <input
+              id="ContactForm-name"
+              type="text"
+              name="contact[name]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="gv-contact__field">
+            <label for="ContactForm-email">Email</label>
+            <input
+              id="ContactForm-email"
+              type="email"
+              name="contact[email]"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="gv-contact__field">
+          <label for="ContactForm-phone">Phone (optional)</label>
+          <input
+            id="ContactForm-phone"
+            type="tel"
+            name="contact[phone]"
+            value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+            autocomplete="tel"
+            pattern="[0-9\-]*"
+          >
+        </div>
+
+        <div class="gv-contact__field">
+          <label for="ContactForm-body">Message</label>
+          <textarea
+            id="ContactForm-body"
+            name="contact[body]"
+            rows="6"
+            placeholder="How can we help?"
+            required
+          >{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary gv-contact__submit">Send message</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "SUPPORT SQUAD"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Get in Touch"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Questions about gear, orders, or warranties? Send us a message."
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

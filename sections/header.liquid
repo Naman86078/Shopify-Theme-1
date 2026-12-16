@@ -3,22 +3,6 @@
 -%}
 <div class="color-scheme color-{{ section.settings.color_scheme.id }} header py-2">
   <div class="header__inner page-width flex-between">
-    <div class="language-selector">
-      {% form 'localization' %}
-        <select name="language_code" onchange="this.form.submit()">
-          {% for language in localization.available_languages %}
-            <option
-              value="{{ language.iso_code }}"
-              {% if language.iso_code == localization.language.iso_code %}
-                selected
-              {% endif %}
-            >
-              {{ language.endonym_name }}
-            </option>
-          {% endfor %}
-        </select>
-      {% endform %}
-    </div>
     <nav class="primary-navigation small-hide" aria-label="Primary navigation">
       <ul class="menu flex-wrap">
         {% for link in menu.links %}
@@ -114,6 +98,28 @@
         <small>Made by Naman bansal THE GAMER</small>
       </nav>
     </mobile-nav>
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="header__icon" aria-label="Search">
+        {% render 'icons', icon_name: 'search', icon_size: 20 %}
+      </a>
+
+      {% if shop.customer_accounts_enabled %}
+        <a
+          href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}"
+          class="header__icon"
+          aria-label="Account"
+        >
+          {% render 'icons', icon_name: 'user', icon_size: 20 %}
+        </a>
+      {% endif %}
+
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart" aria-label="Cart">
+        {% render 'icons', icon_name: 'shopping-bag', icon_size: 20 %}
+        {% if cart.item_count > 0 %}
+          <span class="header__cart-count">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
   </div>
 </div>
 

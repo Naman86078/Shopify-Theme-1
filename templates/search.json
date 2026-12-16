@@ -1,0 +1,44 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_txm8Tk": {
+      "type": "hero-banner",
+      "name": "Hero banner",
+      "settings": {
+        "banner": "shopify://shop_images/698583.png",
+        "heading_text": "Search Anything You Need",
+        "description_text": "BUILT YOU AURA BROTHER. GET STARTED",
+        "full_width_section": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": -1,
+        "margin_bottom": 1,
+        "image_position_x": 50,
+        "image_position_y": 50
+      }
+    },
+    "main": {
+      "type": "main-search",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "",
+        "padding_top": 4,
+        "padding_bottom": 4,
+        "margin_top": -3,
+        "margin_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "hero_banner_txm8Tk",
+    "main"
+  ]
+}

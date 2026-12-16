@@ -1,0 +1,70 @@
+<section class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-featured-collection">
+  <div class="gv-featured-collection__inner">
+    <p class="gv-featured-collection__eyebrow">LEVEL UP YOUR SETUP</p>
+    <h2>{{ section.settings.heading | escape }}</h2>
+    {% assign featured_collection = section.settings.collection %}
+
+    {% if featured_collection != blank %}
+      <div class="gv-product-grid">
+        {% for product in featured_collection.products limit: section.settings.products_to_show %}
+          <a class="gv-product-card" href="{{ product.url }}">
+            {% if product.featured_image != blank %}
+              {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+            {% endif %}
+            <div class="gv-product-card__info">
+              <h3>{{ product.title | escape }}</h3>
+              <p class="gv-product-card__price">
+                {{ product.price | money }}
+              </p>
+              <span>View Product →</span>
+            </div>
+          </a>
+        {% else %}
+          <p>No products found in this collection.</p>
+        {% endfor %}
+      </div>
+      <a class="gv-collection-button" href="{{ featured_collection.url }}"> Explore collection </a>
+    {% else %}
+      <p>Select a collection in the theme editor</p>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "GV Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Gear Up for Victory"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Choose collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 2,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "GV Featured Collection"
+    }
+  ]
+}
+{% endschema %}

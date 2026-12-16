@@ -1,12 +1,21 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero_banner_gCyNDx": {
       "type": "hero-banner",
-      "disabled": true,
       "name": "Hero banner",
       "settings": {
-        "heading_text": "This is your awesome heading",
-        "description_text": "This is your awesome explainer text.",
+        "banner": "shopify://shop_images/698583.png",
+        "heading_text": "GEAR UP. GAME ON.",
+        "description_text": "From everyday gaming to competitive play, discover gear that fits your style.",
         "full_width_section": true
       }
     },
@@ -16,13 +25,13 @@
         "caption_9XCxpf": {
           "type": "caption",
           "settings": {
-            "caption": "<p>Caption-Eyebrow Text</p>"
+            "caption": "<h3><strong>GAMING TECH</strong></h3><p></p>"
           }
         },
         "heading_TFYwy9": {
           "type": "heading",
           "settings": {
-            "heading": "<p>Your awesome heading text goes here.</p>"
+            "heading": ""
           }
         },
         "sub_heading_GYXKXU": {
@@ -57,12 +66,26 @@
       "name": "t:sections.richtext.name",
       "settings": {
         "section_bg": "scheme-1",
-        "inner_bg": "scheme-2",
+        "inner_bg": "scheme-1",
         "padding_top": 3,
         "padding_bottom": 3,
         "padding_inner": 3
       }
+    },
+    "featured_collection_tXGfVr": {
+      "type": "featured-collection",
+      "name": "GV Featured Collection",
+      "settings": {
+        "heading": "Gear Up for Victory",
+        "collection": "controllers",
+        "products_to_show": 8,
+        "color_scheme": ""
+      }
     }
   },
-  "order": ["hero_banner_gCyNDx", "richtext_YUDRBD"]
+  "order": [
+    "hero_banner_gCyNDx",
+    "richtext_YUDRBD",
+    "featured_collection_tXGfVr"
+  ]
 }

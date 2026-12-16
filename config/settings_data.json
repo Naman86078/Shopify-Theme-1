@@ -9,87 +9,89 @@
  */
 {
   "current": {
-    "page_width": 1000,
+    "page_width": 1280,
     "page_padding": 16,
-    "page_padding_desktop": 80,
+    "page_padding_desktop": 48,
     "body_font": "inter_n4",
-    "heading_font": "poppins_n5",
+    "heading_font": "poppins_n7",
+    "border_radius": 8,
     "content_for_index": [],
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#FFF",
-          "background_gradient": "",
-          "text": "#000",
-          "accent": "#000",
-          "button_bg": "#000",
-          "button_text": "#FFF",
-          "button_border": "#000"
+          "background": "#0e1116",
+          "background_gradient": "linear-gradient(135deg, #0e1116 0%, #1c2128 100%)",
+          "text": "#f4f7fb",
+          "accent": "#b6f628",
+          "button_bg": "#b6f628",
+          "button_text": "#0e1116",
+          "button_border": "#b6f628"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#FFF",
-          "background_gradient": "",
-          "text": "#000",
-          "accent": "#000",
-          "button_bg": "#000",
-          "button_text": "#FFF",
-          "button_border": "#000"
+          "background": "#1c2128",
+          "background_gradient": "linear-gradient(145deg, #1c2128 0%, #0e1116 100%)",
+          "text": "#f4f7fb",
+          "accent": "#b6f628",
+          "button_bg": "#b6f628",
+          "button_text": "#0e1116",
+          "button_border": "#f4f7fb"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#FFF",
-          "background_gradient": "",
-          "text": "#000",
-          "accent": "#000",
-          "button_bg": "#000",
-          "button_text": "#FFF",
-          "button_border": "#000"
+          "background": "#f4f7fb",
+          "background_gradient": "linear-gradient(135deg, #f4f7fb 0%, #e5ebf3 100%)",
+          "text": "#0e1116",
+          "accent": "#1c2128",
+          "button_bg": "#0e1116",
+          "button_text": "#b6f628",
+          "button_border": "#1c2128"
         }
       }
     }
   },
   "presets": {
     "Default": {
-      "page_width": 1000,
+      "page_width": 1280,
       "page_padding": 16,
-      "page_padding_desktop": 80,
+      "page_padding_desktop": 48,
       "body_font": "inter_n4",
       "heading_font": "poppins_n7",
+      "border_radius": 8,
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#FFF",
-            "background_gradient": "",
-            "text": "#000",
-            "accent": "#000",
-            "button_bg": "#000",
-            "button_text": "#FFF",
-            "button_border": "#000"
+            "background": "#0e1116",
+            "background_gradient": "linear-gradient(135deg, #0e1116 0%, #1c2128 100%)",
+            "text": "#f4f7fb",
+            "accent": "#b6f628",
+            "button_bg": "#b6f628",
+            "button_text": "#0e1116",
+            "button_border": "#b6f628"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#FFF",
-            "background_gradient": "",
-            "text": "#000",
-            "accent": "#000",
-            "button_bg": "#000",
-            "button_text": "#FFF",
-            "button_border": "#000"
+            "background": "#1c2128",
+            "background_gradient": "linear-gradient(145deg, #1c2128 0%, #0e1116 100%)",
+            "text": "#f4f7fb",
+            "accent": "#b6f628",
+            "button_bg": "#b6f628",
+            "button_text": "#0e1116",
+            "button_border": "#f4f7fb"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#FFF",
-            "background_gradient": "",
-            "text": "#000",
-            "accent": "#000",
-            "button_bg": "#000",
-            "button_text": "#FFF",
-            "button_border": "#000"
+            "background": "#f4f7fb",
+            "background_gradient": "linear-gradient(135deg, #f4f7fb 0%, #e5ebf3 100%)",
+            "text": "#0e1116",
+            "accent": "#1c2128",
+            "button_bg": "#0e1116",
+            "button_text": "#b6f628",
+            "button_border": "#1c2128"
           }
         }
       }
