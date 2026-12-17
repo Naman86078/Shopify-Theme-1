@@ -1,0 +1,211 @@
+<section
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
+  style="
+    --padding-top: {{ section.settings.padding_top }}rem;
+    --padding-bottom: {{ section.settings.padding_bottom }}rem;
+  "
+>
+  <div class="gv-collection__inner page-width">
+    <div class="gv-collection__header">
+      <h1>{{ collection.title | escape }}</h1>
+      {% if collection.description != blank %}
+        <div class="gv-collection__desc">{{ collection.description }}</div>
+      {% endif %}
+    </div>
+
+    {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+
+    <form action="{{ collection.url }}" method="get" class="gv-search__filters-form">
+      <div class="gv-search__toolbar">
+        <div class="gv-search__filters">
+          {% for filter in collection.filters %}
+            <details class="gv-search__filter">
+              <summary class="flex-between">
+                <span>
+                  {{ filter.label | escape }}
+                  {% if filter.active_values.size > 0 %}
+                    ({{ filter.active_values.size }})
+                  {% endif %}
+                </span>
+                {% render 'icons', icon_name: 'chevron-down', icon_size: 14 %}
+              </summary>
+
+              <div class="gv-search__filter-panel">
+                {% case filter.type %}
+                  {% when 'boolean', 'list' %}
+                    <ul class="gv-search__filter-list">
+                      {% for value in filter.values %}
+                        <li>
+                          <label class="gv-search__checkbox">
+                            <input
+                              type="checkbox"
+                              name="{{ value.param_name }}"
+                              value="{{ value.value | escape }}"
+                              {% if value.active %}
+                                checked
+                              {% endif %}
+                              {% if value.count == 0 and value.active == false %}
+                                disabled
+                              {% endif %}
+                              onchange="this.form.submit()"
+                            >
+                            <span>{{ value.label | escape }} ({{ value.count }})</span>
+                          </label>
+                        </li>
+                      {% endfor %}
+                    </ul>
+
+                  {% when 'price_range' %}
+                    <div class="gv-search__price-range">
+                      <label>
+                        <span>Min ({{ cart.currency.symbol }})</span>
+                        <input
+                          type="number"
+                          name="{{ filter.min_value.param_name }}"
+                          min="0"
+                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          {% if filter.min_value.value %}
+                            value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
+                          {% endif %}
+                          placeholder="0"
+                        >
+                      </label>
+                      <label>
+                        <span>Max ({{ cart.currency.symbol }})</span>
+                        <input
+                          type="number"
+                          name="{{ filter.max_value.param_name }}"
+                          min="0"
+                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                          {% if filter.max_value.value %}
+                            value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
+                          {% endif %}
+                          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                        >
+                      </label>
+                      <button type="submit" class="btn btn-outline gv-search__apply">Apply</button>
+                    </div>
+                {% endcase %}
+              </div>
+            </details>
+          {% endfor %}
+        </div>
+
+        <div class="gv-search__sort">
+          <label for="Collection-SortBy">Sort by</label>
+          <select id="Collection-SortBy" name="sort_by" onchange="this.form.submit()">
+            {% for option in collection.sort_options %}
+              <option
+                value="{{ option.value | escape }}"
+                {% if option.value == sort_by %}
+                  selected
+                {% endif %}
+              >
+                {{ option.name | escape }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      {% assign has_active_filters = false %}
+      {% for filter in collection.filters %}
+        {% if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null %}
+          {% assign has_active_filters = true %}
+        {% endif %}
+      {% endfor %}
+
+      {% if has_active_filters %}
+        <div class="gv-search__active-filters">
+          {% for filter in collection.filters %}
+            {% for value in filter.active_values %}
+              <a href="{{ value.url_to_remove }}" class="gv-search__chip">
+                {{ filter.label | escape }}: {{ value.label | escape }} &times;
+              </a>
+            {% endfor %}
+            {% if filter.type == 'price_range' %}
+              {% if filter.min_value.value != null or filter.max_value.value != null %}
+                <a href="{{ filter.url_to_remove }}" class="gv-search__chip">
+                  {{ filter.min_value.value | default: 0 | money }} -
+                  {{ filter.max_value.value | default: filter.range_max | money }} &times;
+                </a>
+              {% endif %}
+            {% endif %}
+          {% endfor %}
+          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="gv-search__clear">Clear all</a>
+        </div>
+      {% endif %}
+    </form>
+
+    {% paginate collection.products by section.settings.products_per_page %}
+      {% if collection.products.size > 0 %}
+        <div class="gv-product-grid">
+          {% for product in collection.products %}
+            <a class="gv-product-card" href="{{ product.url }}">
+              {% if product.featured_image != blank %}
+                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+              {% endif %}
+              <div class="gv-product-card__info">
+                <h3>{{ product.title | escape }}</h3>
+                <p class="gv-product-card__price">{{ product.price | money }}</p>
+                <span>View Product →</span>
+              </div>
+            </a>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="gv-search__pagination" aria-label="Pagination">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="gv-search__empty">No products found in this collection.</p>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

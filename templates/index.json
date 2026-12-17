@@ -16,7 +16,13 @@
         "banner": "shopify://shop_images/698583.png",
         "heading_text": "GEAR UP. GAME ON.",
         "description_text": "From everyday gaming to competitive play, discover gear that fits your style.",
-        "full_width_section": true
+        "full_width_section": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "image_position_x": 50,
+        "image_position_y": 50
       }
     },
     "richtext_YUDRBD": {
@@ -52,7 +58,7 @@
             "primary_btn_text": "Shop now",
             "secondary_btn_text": "Learn more",
             "primary_btn_link": "shopify://collections/all",
-            "secondary_btn_link": "shopify://collections/all"
+            "secondary_btn_link": "/pages/about-us"
           }
         }
       },
@@ -77,7 +83,7 @@
       "name": "GV Featured Collection",
       "settings": {
         "heading": "Gear Up for Victory",
-        "collection": "controllers",
+        "collection": "gaming-chair",
         "products_to_show": 8,
         "color_scheme": ""
       }

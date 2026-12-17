@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_banner_GFmH6g": {
+      "type": "hero-banner",
+      "name": "Hero banner",
+      "settings": {
+        "banner": "shopify://shop_images/698583.png",
+        "heading_text": "KNOW MORE ABOUT US",
+        "description_text": "",
+        "full_width_section": true,
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "margin_top": -1,
+        "margin_bottom": 1,
+        "image_position_x": 50,
+        "image_position_y": 50
+      }
+    },
+    "story": {
+      "type": "richtext",
+      "blocks": {
+        "caption": {
+          "type": "caption",
+          "settings": {
+            "caption": "<p>BUILT FOR PLAYERS</p>"
+          }
+        },
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "<p>Precision Gear. Zero Compromise.</p>"
+          }
+        },
+        "sub_heading": {
+          "type": "sub_heading",
+          "settings": {
+            "sub_heading": "<p>Engineered for speed, durability, and competitive setups.</p>"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {
+            "description": "<p>GamingVault curates high-performance controllers, peripherals, and desk gear tested for everyday and tournament play.</p>"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "primary_btn_text": "Shop gear",
+            "secondary_btn_text": "Contact us",
+            "primary_btn_link": "/collections/all",
+            "secondary_btn_link": "/pages/contact-1"
+          }
+        }
+      },
+      "block_order": [
+        "caption",
+        "heading",
+        "sub_heading",
+        "description",
+        "buttons"
+      ],
+      "settings": {
+        "section_bg": "scheme-1",
+        "inner_bg": "scheme-2",
+        "padding_top": 4,
+        "padding_bottom": 3,
+        "padding_inner": 4
+      }
+    }
+  },
+  "order": ["hero_banner_GFmH6g", "story"]
+}
