@@ -880,14 +880,20 @@ footer {
 }
 
 .gv-footer {
-  padding-block: 3.5rem 2rem;
+  padding-block: 3rem 1.75rem;
 }
 
 .gv-footer__grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(auto-fit, minmax(11rem, 1fr)) 1.5fr;
-  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 2rem;
   align-items: start;
+}
+
+@media (min-width: 56.25em) {
+  .gv-footer__col--categories {
+    grid-column: span 2;
+  }
 }
 
 .gv-footer__logo {
@@ -920,6 +926,18 @@ footer {
 .gv-footer__links {
   display: grid;
   gap: 0.55rem;
+}
+
+.gv-footer__links--categories {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0.45rem;
+}
+
+@media (max-width: 30em) {
+  .gv-footer__links--categories {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gv-footer__links a {

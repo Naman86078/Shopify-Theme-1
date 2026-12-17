@@ -9,19 +9,37 @@
       </div>
 
       {% for block in section.blocks %}
-        <div class="gv-footer__col" {{ block.shopify_attributes }}>
+        <div class="gv-footer__col{% if block.type == 'category_list' %} gv-footer__col--categories{% endif %}" {{ block.shopify_attributes }}>
           {% if block.settings.heading != blank %}
             <h3 class="gv-footer__heading">{{ block.settings.heading | escape }}</h3>
           {% endif %}
-          {% if block.settings.menu != blank %}
-            <ul class="gv-footer__links">
-              {% for link in block.settings.menu.links %}
-                <li>
-                  <a href="{{ link.url }}">{{ link.title | escape }}</a>
-                </li>
-              {% endfor %}
-            </ul>
-          {% endif %}
+
+          {% case block.type %}
+            {% when 'link_list' %}
+              {% if block.settings.menu != blank %}
+                <ul class="gv-footer__links">
+                  {% for link in block.settings.menu.links %}
+                    <li>
+                      <a href="{{ link.url }}">{{ link.title | escape }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+            {% when 'category_list' %}
+              {% if block.settings.collections.size > 0 %}
+                {% assign selected_collections = block.settings.collections %}
+              {% else %}
+                {% assign selected_collections = collections %}
+              {% endif %}
+              <ul class="gv-footer__links gv-footer__links--categories">
+                {% for category in selected_collections %}
+                  <li>
+                    <a href="{{ category.url }}">{{ category.title | escape }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+          {% endcase %}
         </div>
       {% endfor %}
 
@@ -148,6 +166,24 @@
           "type": "link_list",
           "id": "menu",
           "label": "Menu"
+        }
+      ]
+    },
+    {
+      "type": "category_list",
+      "name": "Category list",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Categories"
+        },
+        {
+          "type": "collection_list",
+          "id": "collections",
+          "label": "Select categories (leave empty for all)",
+          "limit": 50
         }
       ]
     }

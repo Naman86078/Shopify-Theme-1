@@ -20,10 +20,34 @@
             "heading": "Quick links",
             "menu": "main-menu"
           }
+        },
+        "category_list_1": {
+          "type": "category_list",
+          "settings": {
+            "heading": "Categories",
+            "collections": [
+              "controllers",
+              "gaming-chair",
+              "gaming-keyboards",
+              "gaming-mice",
+              "gaming-monitors",
+              "graphics-card",
+              "headsets",
+              "memory-ram",
+              "streaming-gear",
+              "storage-ssds",
+              "processor",
+              "power-supplies",
+              "pc-cases",
+              "mouse-pads",
+              "pc-cooling"
+            ]
+          }
         }
       },
       "block_order": [
-        "link_list_MEgwhE"
+        "link_list_MEgwhE",
+        "category_list_1"
       ],
       "settings": {
         "color_scheme": "",

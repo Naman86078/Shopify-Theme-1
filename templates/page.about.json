@@ -30,6 +30,7 @@
       "blocks": {
         "caption": {
           "type": "caption",
+          "disabled": true,
           "settings": {
             "caption": "<p>BUILT FOR PLAYERS</p>"
           }
@@ -42,6 +43,7 @@
         },
         "sub_heading": {
           "type": "sub_heading",
+          "disabled": true,
           "settings": {
             "sub_heading": "<p>Engineered for speed, durability, and competitive setups.</p>"
           }
@@ -49,14 +51,14 @@
         "description": {
           "type": "description",
           "settings": {
-            "description": "<p>GamingVault curates high-performance controllers, peripherals, and desk gear tested for everyday and tournament play.</p>"
+            "description": "<p>Welcome to <strong>GamingVault</strong>, your ultimate destination for gaming gear and PC components. We believe every gamer deserves the right equipment to play better, perform faster, and enjoy every moment of the game. From high-performance graphics cards and powerful processors to mechanical keyboards, precision gaming mice, immersive headsets, and ergonomic gaming chairs, GamingVault brings together the essential gear you need to build your dream setup. Whether you're a casual player, a competitive esports enthusiast, a dedicated streamer, or a PC-building enthusiast, we're here to help you find the right tools for your gaming journey.</p>"
           }
         },
         "buttons": {
           "type": "buttons",
           "settings": {
-            "primary_btn_text": "Shop gear",
-            "secondary_btn_text": "Contact us",
+            "primary_btn_text": "SHOP NOW",
+            "secondary_btn_text": "CONTACT US",
             "primary_btn_link": "/collections/all",
             "secondary_btn_link": "/pages/contact-1"
           }
@@ -78,5 +80,8 @@
       }
     }
   },
-  "order": ["hero_banner_GFmH6g", "story"]
+  "order": [
+    "hero_banner_GFmH6g",
+    "story"
+  ]
 }
