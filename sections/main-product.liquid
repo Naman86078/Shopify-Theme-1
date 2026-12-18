@@ -1,0 +1,232 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_image = current_variant.featured_image | default: product.featured_image
+-%}
+
+<section
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-product"
+  style="
+    --padding-top: {{ section.settings.padding_top }}rem;
+    --padding-bottom: {{ section.settings.padding_bottom }}rem;
+  "
+>
+  <div class="gv-product__inner page-width">
+    <div class="gv-product__media">
+      <div class="gv-product__main-image">
+        {% if featured_image != blank %}
+          {{
+            featured_image
+            | image_url: width: 1000
+            | image_tag: id: 'GvProductMainImage', alt: product.title
+          }}
+        {% else %}
+          {{ 'product-apparel-1' | placeholder_svg_tag }}
+        {% endif %}
+      </div>
+
+      {% if product.images.size > 1 %}
+        <div class="gv-product__thumbs">
+          {% for image in product.images %}
+            <button
+              type="button"
+              class="gv-product__thumb{% if image == featured_image %} is-active{% endif %}"
+              data-image-src="{{ image | image_url: width: 1000 }}"
+              aria-label="View image {{ forloop.index }}"
+            >
+              {{ image | image_url: width: 180 | image_tag: loading: 'lazy', alt: product.title }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="gv-product__info">
+      {% if section.settings.show_vendor and product.vendor != blank %}
+        <p class="gv-product__vendor">{{ product.vendor | escape }}</p>
+      {% endif %}
+
+      <h1 class="gv-product__title">{{ product.title | escape }}</h1>
+
+      <div class="gv-product__price-wrap">
+        <span class="gv-product__price" id="GvProductPrice">
+          {{ current_variant.price | money }}
+        </span>
+        <s
+          class="gv-product__compare-price"
+          id="GvProductComparePrice"
+          {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+        >
+          {% if current_variant.compare_at_price > current_variant.price %}
+            {{ current_variant.compare_at_price | money }}
+          {% endif %}
+        </s>
+      </div>
+
+      {% form 'product', product, class: 'gv-product__form' %}
+        {% unless product.has_only_default_variant %}
+          <div class="gv-product__field">
+            <label for="GvProductVariant">Variant</label>
+            <select id="GvProductVariant" name="id">
+              {% for variant in product.variants %}
+                <option
+                  value="{{ variant.id }}"
+                  data-price="{{ variant.price | money }}"
+                  data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
+                  data-available="{{ variant.available }}"
+                  data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 }}{% endif %}"
+                  {% if variant == current_variant %}selected{% endif %}
+                >
+                  {{ variant.title | escape }} - {{ variant.price | money }}
+                  {% unless variant.available %} (Sold out){% endunless %}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {% endunless %}
+
+        <div class="gv-product__field gv-product__qty">
+          <label for="GvProductQty">{{ 'products.product.quantity' | t }}</label>
+          <div class="gv-product__stepper">
+            <button type="button" data-qty-step="-1" aria-label="Decrease quantity">-</button>
+            <input
+              id="GvProductQty"
+              type="number"
+              name="quantity"
+              value="1"
+              min="1"
+            >
+            <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+
+        <div class="gv-product__buttons">
+          <button
+            type="submit"
+            id="GvAddToCartBtn"
+            class="btn btn-primary gv-product__submit"
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {% if current_variant.available %}
+              {{ 'products.product.add_to_cart' | t }}
+            {% else %}
+              Sold out
+            {% endif %}
+          </button>
+
+          {% if section.settings.show_dynamic_checkout %}
+            {{ form | payment_button }}
+          {% endif %}
+        </div>
+      {% endform %}
+
+      {% if product.description != blank %}
+        <div class="gv-product__description rte">
+          {{ product.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const mainImg = document.getElementById('GvProductMainImage');
+    const thumbs = document.querySelectorAll('.gv-product__thumb');
+    const variantSelect = document.getElementById('GvProductVariant');
+    const priceEl = document.getElementById('GvProductPrice');
+    const compareEl = document.getElementById('GvProductComparePrice');
+    const submitBtn = document.getElementById('GvAddToCartBtn');
+    const qtyInput = document.getElementById('GvProductQty');
+
+    document.querySelectorAll('[data-qty-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (!qtyInput) return;
+        const step = Number(btn.dataset.qtyStep);
+        const current = parseInt(qtyInput.value, 10) || 1;
+        qtyInput.value = Math.max(1, current + step);
+      });
+    });
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        if (!mainImg) return;
+        mainImg.src = thumb.dataset.imageSrc;
+        mainImg.removeAttribute('srcset');
+        thumbs.forEach((t) => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
+      });
+    });
+
+    if (variantSelect) {
+      variantSelect.addEventListener('change', () => {
+        const option = variantSelect.selectedOptions[0];
+        if (!option) return;
+        if (priceEl && option.dataset.price) priceEl.textContent = option.dataset.price;
+        if (compareEl) {
+          compareEl.textContent = option.dataset.compare || '';
+          compareEl.hidden = !option.dataset.compare;
+        }
+        if (mainImg && option.dataset.image) {
+          mainImg.src = option.dataset.image;
+          mainImg.removeAttribute('srcset');
+        }
+        if (submitBtn) {
+          const isAvailable = option.dataset.available === 'true';
+          submitBtn.disabled = !isAvailable;
+          submitBtn.textContent = isAvailable
+            ? {{ 'products.product.add_to_cart' | t | json }}
+            : 'Sold out';
+        }
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product details",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show Buy It Now button",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

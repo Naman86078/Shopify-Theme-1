@@ -1,8 +1,33 @@
 {%- liquid
   assign menu = section.settings.menu
+  assign active_logo = section.settings.logo | default: settings.logo
+  assign logo_width = settings.logo_width | default: 140
+  assign logo_width_2x = logo_width | times: 2
+  assign logo_height = logo_width | times: 78 | divided_by: 140 | round
 -%}
 <div class="color-scheme color-{{ section.settings.color_scheme.id }} header py-2">
   <div class="header__inner page-width flex-between">
+    <a
+      href="{{ routes.root_url }}"
+      class="header__logo"
+      style="--logo-width: {{ logo_width }}px;"
+    >
+      {% if active_logo != blank %}
+        {{
+          active_logo
+          | image_url: width: logo_width_2x
+          | image_tag: alt: shop.name, class: 'header__logo-img'
+        }}
+      {% else %}
+        <img
+          src="{{ 'logo.png' | asset_url }}"
+          alt="{{ shop.name | escape }}"
+          class="header__logo-img"
+          width="{{ logo_width }}"
+          height="{{ logo_height }}"
+        >
+      {% endif %}
+    </a>
     <nav class="primary-navigation small-hide" aria-label="Primary navigation">
       <ul class="menu flex-wrap">
         {% for link in menu.links %}
@@ -157,6 +182,11 @@
       "id": "menu",
       "label": "Select menu",
       "default": "main-menu"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Header logo override"
     },
     {
       "type": "color_scheme",

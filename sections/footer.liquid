@@ -1,8 +1,29 @@
 <div class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-footer">
   <div class="gv-footer__inner page-width">
     <div class="gv-footer__grid">
+      {%- liquid
+        assign footer_logo_width = settings.logo_width | default: 160
+        assign footer_logo_2x = footer_logo_width | times: 2
+        assign footer_logo_height = footer_logo_width | times: 78 | divided_by: 140 | round
+      -%}
       <div class="gv-footer__brand">
-        <a href="{{ routes.root_url }}" class="gv-footer__logo">{{ shop.name | escape }}</a>
+        <a
+          href="{{ routes.root_url }}"
+          class="gv-footer__logo"
+          style="--logo-width: {{ footer_logo_width }}px;"
+        >
+          {% if settings.logo != blank %}
+            {{ settings.logo | image_url: width: footer_logo_2x | image_tag: alt: shop.name, class: 'gv-footer__logo-img' }}
+          {% else %}
+            <img
+              src="{{ 'logo.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              class="gv-footer__logo-img"
+              width="{{ footer_logo_width }}"
+              height="{{ footer_logo_height }}"
+            >
+          {% endif %}
+        </a>
         {% if section.settings.brand_description != blank %}
           <p class="gv-footer__desc">{{ section.settings.brand_description | escape }}</p>
         {% endif %}

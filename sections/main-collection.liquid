@@ -141,16 +141,42 @@
       {% if collection.products.size > 0 %}
         <div class="gv-product-grid">
           {% for product in collection.products %}
-            <a class="gv-product-card" href="{{ product.url }}">
+            <div class="gv-product-card">
               {% if product.featured_image != blank %}
-                {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+                <a href="{{ product.url }}" class="gv-product-card__media">
+                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
+                </a>
               {% endif %}
               <div class="gv-product-card__info">
-                <h3>{{ product.title | escape }}</h3>
+                <h3>
+                  <a href="{{ product.url }}">{{ product.title | escape }}</a>
+                </h3>
                 <p class="gv-product-card__price">{{ product.price | money }}</p>
-                <span>View Product →</span>
+                <div class="gv-product-card__actions">
+                  <a class="btn btn-outline gv-product-card__btn" href="{{ product.url }}">
+                    View Details
+                  </a>
+                  {% form 'product', product, class: 'gv-product-card__form' %}
+                    <input
+                      type="hidden"
+                      name="id"
+                      value="{{ product.selected_or_first_available_variant.id }}"
+                    >
+                    <button
+                      type="submit"
+                      class="btn btn-primary gv-product-card__btn"
+                      {% unless product.available %}disabled{% endunless %}
+                    >
+                      {% if product.available %}
+                        {{ 'products.product.add_to_cart' | t }}
+                      {% else %}
+                        Sold out
+                      {% endif %}
+                    </button>
+                  {% endform %}
+                </div>
               </div>
-            </a>
+            </div>
           {% endfor %}
         </div>
 

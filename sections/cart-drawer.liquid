@@ -1,0 +1,88 @@
+<cart-drawer id="CartDrawer" class="gv-cart-drawer color-scheme color-scheme-1" aria-hidden="true">
+  <div class="gv-cart-drawer__overlay" data-cart-close></div>
+
+  <div class="gv-cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="gv-cart-drawer__inner">
+      <div class="gv-cart-drawer__header">
+        <h2>Your Cart ({{ cart.item_count }})</h2>
+        <button type="button" class="gv-cart-drawer__close" data-cart-close aria-label="Close cart">
+          {% render 'icons', icon_name: 'close', icon_size: 20 %}
+        </button>
+      </div>
+
+      {% if cart.item_count > 0 %}
+        <div class="gv-cart-drawer__items">
+          {% for item in cart.items %}
+            <div class="gv-cart-drawer__item">
+              <a href="{{ item.url }}" class="gv-cart-drawer__thumb">
+                {% if item.image %}
+                  {{ item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: item.title }}
+                {% endif %}
+              </a>
+
+              <div class="gv-cart-drawer__meta">
+                <a href="{{ item.url }}" class="gv-cart-drawer__name">{{ item.product.title | escape }}</a>
+                {% unless item.product.has_only_default_variant %}
+                  <p class="gv-cart-drawer__variant">{{ item.variant.title | escape }}</p>
+                {% endunless %}
+                <p class="gv-cart-drawer__price">{{ item.final_line_price | money }}</p>
+
+                <div class="gv-cart-drawer__controls">
+                  <div class="gv-cart-drawer__stepper">
+                    <button
+                      type="button"
+                      data-cart-qty="{{ item.quantity | minus: 1 }}"
+                      data-cart-key="{{ item.key }}"
+                      aria-label="Decrease quantity"
+                    >-</button>
+                    <span>{{ item.quantity }}</span>
+                    <button
+                      type="button"
+                      data-cart-qty="{{ item.quantity | plus: 1 }}"
+                      data-cart-key="{{ item.key }}"
+                      aria-label="Increase quantity"
+                    >+</button>
+                  </div>
+                  <button
+                    type="button"
+                    class="gv-cart-drawer__remove"
+                    data-cart-qty="0"
+                    data-cart-key="{{ item.key }}"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="gv-cart-drawer__footer">
+          <div class="gv-cart-drawer__subtotal">
+            <span>Subtotal</span>
+            <strong>{{ cart.total_price | money }}</strong>
+          </div>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button type="submit" name="checkout" class="btn btn-primary gv-cart-drawer__checkout">
+              Checkout
+            </button>
+          </form>
+        </div>
+      {% else %}
+        <div class="gv-cart-drawer__empty">
+          <p>Your cart is empty.</p>
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary" data-cart-close>
+            Shop Gear
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}
