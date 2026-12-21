@@ -15,6 +15,8 @@
     "body_font": "inter_n4",
     "heading_font": "poppins_n7",
     "border_radius": 8,
+    "logo": "shopify://shop_images/Neon_Vault_Gaming_Emblem.png",
+    "favicon": "shopify://shop_images/Neon_GamingVault_Emblem.png",
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
@@ -47,10 +49,10 @@
       },
       "scheme-3": {
         "settings": {
-          "background": "#00000000",
+          "background": "rgba(0,0,0,0)",
           "background_gradient": "linear-gradient(124deg, rgba(240, 69, 87, 1), rgba(221, 39, 57, 1) 100%)",
           "text": "#0e1116",
-          "accent": "#00000000",
+          "accent": "rgba(0,0,0,0)",
           "button_bg": "#0e1116",
           "button_text": "#b6f628",
           "button_border": "#1c2128"

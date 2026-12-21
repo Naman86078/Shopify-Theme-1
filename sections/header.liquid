@@ -13,11 +13,7 @@
       style="--logo-width: {{ logo_width }}px;"
     >
       {% if active_logo != blank %}
-        {{
-          active_logo
-          | image_url: width: logo_width_2x
-          | image_tag: alt: shop.name, class: 'header__logo-img'
-        }}
+        {{ active_logo | image_url: width: logo_width_2x | image_tag: alt: shop.name, class: 'header__logo-img' }}
       {% else %}
         <img
           src="{{ 'logo.png' | asset_url }}"
@@ -109,8 +105,9 @@
                             </ul>
                           </details>
                         </li>
+                      {% else %}
+                        <li>{{ child.title | link_to: child.url, class: 'd-block' }}</li>
                       {% endif %}
-                      <li>{{ child.title | link_to: child.url, class: 'd-block' }}</li>
                     {% endfor %}
                   </ul>
                 </details>

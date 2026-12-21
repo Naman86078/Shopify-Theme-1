@@ -15,7 +15,8 @@
     "product": {
       "add_to_cart": "कार्ट में जोड़ें",
       "quantity": "मात्रा",
-      "sold_out": "सोल्ड आउट"
+      "sold_out": "सोल्ड आउट",
+      "view_details": "विवरण देखें"
     }
   },
   "cart": {
@@ -23,5 +24,18 @@
       "cart_title": "आपकी कार्ट",
       "empty": "आपकी कार्ट खाली है"
     }
+  },
+  "search": {
+    "placeholder": "गियर, कंट्रोलर, एक्सेसरीज़ खोजें...",
+    "submit": "खोजें",
+    "sort_by": "क्रमबद्ध करें",
+    "apply": "लागू करें",
+    "clear_all": "सभी साफ़ करें",
+    "read_more": "और पढ़ें →"
+  },
+  "newsletter": {
+    "email_placeholder": "अपना ईमेल दर्ज करें",
+    "button_label": "जुड़ें",
+    "success": "सफलतापूर्वक सब्सक्राइब हो गया।"
   }
 }

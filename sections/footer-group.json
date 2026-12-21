@@ -55,7 +55,11 @@
         "show_newsletter": true,
         "show_language_selector": true,
         "newsletter_heading": "Join the squad",
-        "copyright_text": "All rights reserved."
+        "copyright_text": "All rights reserved.",
+        "show_policies": true,
+        "show_social": true,
+        "social_instagram": "https://www.instagram.com/__naman_bansal?hvrq=cXR5NmtzeWFyMmZn",
+        "social_youtube": "https://youtube.com/@evilgamer-cx4pw?si=zXKcqaCM-3Ma9GH3"
       }
     }
   },

@@ -1,0 +1,51 @@
+<section
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
+  style="
+    --padding-top: {{ section.settings.padding_top }}rem;
+    --padding-bottom: {{ section.settings.padding_bottom }}rem;
+  "
+>
+  <div class="gv-contact__inner page-width">
+    <div class="gv-collection__header">
+      <h1>{{ page.title | escape }}</h1>
+    </div>
+    {% if page.content != blank %}
+      <div class="rte">{{ page.content }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

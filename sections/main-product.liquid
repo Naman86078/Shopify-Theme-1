@@ -14,11 +14,7 @@
     <div class="gv-product__media">
       <div class="gv-product__main-image">
         {% if featured_image != blank %}
-          {{
-            featured_image
-            | image_url: width: 1000
-            | image_tag: id: 'GvProductMainImage', alt: product.title
-          }}
+          {{ featured_image | image_url: width: 1000 | image_tag: id: 'GvProductMainImage', alt: product.title }}
         {% else %}
           {{ 'product-apparel-1' | placeholder_svg_tag }}
         {% endif %}
@@ -54,7 +50,9 @@
         <s
           class="gv-product__compare-price"
           id="GvProductComparePrice"
-          {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}
+          {% unless current_variant.compare_at_price > current_variant.price %}
+            hidden
+          {% endunless %}
         >
           {% if current_variant.compare_at_price > current_variant.price %}
             {{ current_variant.compare_at_price | money }}
@@ -74,10 +72,12 @@
                   data-compare="{% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money }}{% endif %}"
                   data-available="{{ variant.available }}"
                   data-image="{% if variant.featured_image %}{{ variant.featured_image | image_url: width: 1000 }}{% endif %}"
-                  {% if variant == current_variant %}selected{% endif %}
+                  {% if variant == current_variant %}
+                    selected
+                  {% endif %}
                 >
                   {{ variant.title | escape }} - {{ variant.price | money }}
-                  {% unless variant.available %} (Sold out){% endunless %}
+                  {% unless variant.available %} ({{ 'products.product.sold_out' | t }}){% endunless %}
                 </option>
               {% endfor %}
             </select>
@@ -106,12 +106,14 @@
             type="submit"
             id="GvAddToCartBtn"
             class="btn btn-primary gv-product__submit"
-            {% unless current_variant.available %}disabled{% endunless %}
+            {% unless current_variant.available %}
+              disabled
+            {% endunless %}
           >
             {% if current_variant.available %}
               {{ 'products.product.add_to_cart' | t }}
             {% else %}
-              Sold out
+              {{ 'products.product.sold_out' | t }}
             {% endif %}
           </button>
 
@@ -177,7 +179,7 @@
           submitBtn.disabled = !isAvailable;
           submitBtn.textContent = isAvailable
             ? {{ 'products.product.add_to_cart' | t | json }}
-            : 'Sold out';
+            : {{ 'products.product.sold_out' | t | json }};
         }
       });
     }

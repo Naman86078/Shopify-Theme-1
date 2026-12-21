@@ -15,7 +15,8 @@
     "product": {
       "add_to_cart": "Add to cart",
       "quantity": "Quantity",
-      "sold_out": "Sold out"
+      "sold_out": "Sold out",
+      "view_details": "View Details"
     }
   },
   "cart": {
@@ -23,5 +24,18 @@
       "cart_title": "Your cart",
       "empty": "Your cart is empty"
     }
+  },
+  "search": {
+    "placeholder": "Search gear, controllers, accessories...",
+    "submit": "Search",
+    "sort_by": "Sort by",
+    "apply": "Apply",
+    "clear_all": "Clear all",
+    "read_more": "Read More →"
+  },
+  "newsletter": {
+    "email_placeholder": "Enter your email",
+    "button_label": "Join",
+    "success": "Subscribed successfully."
   }
 }

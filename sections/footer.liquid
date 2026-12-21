@@ -13,7 +13,11 @@
           style="--logo-width: {{ footer_logo_width }}px;"
         >
           {% if settings.logo != blank %}
-            {{ settings.logo | image_url: width: footer_logo_2x | image_tag: alt: shop.name, class: 'gv-footer__logo-img' }}
+            {{
+              settings.logo
+              | image_url: width: footer_logo_2x
+              | image_tag: alt: shop.name, class: 'gv-footer__logo-img'
+            }}
           {% else %}
             <img
               src="{{ 'logo.png' | asset_url }}"
@@ -27,10 +31,29 @@
         {% if section.settings.brand_description != blank %}
           <p class="gv-footer__desc">{{ section.settings.brand_description | escape }}</p>
         {% endif %}
+        {% if section.settings.show_social %}
+          <ul class="gv-footer__social" aria-label="Social links">
+            {% if section.settings.social_instagram != blank %}
+              <li><a href="{{ section.settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a></li>
+            {% endif %}
+            {% if section.settings.social_youtube != blank %}
+              <li><a href="{{ section.settings.social_youtube }}" target="_blank" rel="noopener">YouTube</a></li>
+            {% endif %}
+            {% if section.settings.social_x != blank %}
+              <li><a href="{{ section.settings.social_x }}" target="_blank" rel="noopener">X</a></li>
+            {% endif %}
+            {% if section.settings.social_discord != blank %}
+              <li><a href="{{ section.settings.social_discord }}" target="_blank" rel="noopener">Discord</a></li>
+            {% endif %}
+          </ul>
+        {% endif %}
       </div>
 
       {% for block in section.blocks %}
-        <div class="gv-footer__col{% if block.type == 'category_list' %} gv-footer__col--categories{% endif %}" {{ block.shopify_attributes }}>
+        <div
+          class="gv-footer__col{% if block.type == 'category_list' %} gv-footer__col--categories{% endif %}"
+          {{ block.shopify_attributes }}
+        >
           {% if block.settings.heading != blank %}
             <h3 class="gv-footer__heading">{{ block.settings.heading | escape }}</h3>
           {% endif %}
@@ -76,14 +99,14 @@
                 type="email"
                 name="contact[email]"
                 value="{{ form.email }}"
-                placeholder="Enter your email"
+                placeholder="{{ 'newsletter.email_placeholder' | t }}"
                 aria-label="Email address"
                 required
               >
-              <button type="submit" class="btn btn-primary">Join</button>
+              <button type="submit" class="btn btn-primary">{{ 'newsletter.button_label' | t }}</button>
             </div>
             {% if form.posted_successfully? %}
-              <p class="gv-footer__status">Subscribed successfully.</p>
+              <p class="gv-footer__status">{{ 'newsletter.success' | t }}</p>
             {% elsif form.errors %}
               <p class="gv-footer__status">{{ form.errors | default_errors }}</p>
             {% endif %}
@@ -97,6 +120,17 @@
         &copy; {{ 'now' | date: '%Y' }}
         {{ shop.name | escape }}. {{ section.settings.copyright_text | escape }}
       </p>
+      {% if section.settings.show_policies and shop.policies.size > 0 %}
+        <ul class="gv-footer__policies" aria-label="Policies">
+          {% for policy in shop.policies %}
+            {% if policy != blank %}
+              <li>
+                <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      {% endif %}
       <div class="gv-footer__actions">
         {% if section.settings.show_language_selector and localization.available_languages.size > 1 %}
           <div class="language-selector">
@@ -170,6 +204,28 @@
       "id": "copyright_text",
       "label": "Copyright suffix",
       "default": "All rights reserved."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "Show store policies",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": false
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "social_youtube",
+      "label": "YouTube URL"
     }
   ],
   "blocks": [

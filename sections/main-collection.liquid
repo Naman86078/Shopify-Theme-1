@@ -1,3 +1,4 @@
+{% comment %} START: Collection Section Wrapper - Applies selected color scheme and top/bottom padding CSS variables {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
   style="
@@ -6,192 +7,372 @@
   "
 >
   <div class="gv-collection__inner page-width">
+    {% comment %} START: Collection Header - Displays collection title and optional description {% endcomment %}
     <div class="gv-collection__header">
       <h1>{{ collection.title | escape }}</h1>
       {% if collection.description != blank %}
         <div class="gv-collection__desc">{{ collection.description }}</div>
       {% endif %}
     </div>
+    {% comment %} END: Collection Header {% endcomment %}
 
-    {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+    {% comment %} START: Collection Layout - Left filter sidebar + right sort & product grid (no Search & Discovery needed) {% endcomment %}
+    {%- liquid
+      assign sort_by = collection.sort_by | default: collection.default_sort_by
+      assign max_price_cents = 0
+      assign all_vendors = ''
+      assign all_types = ''
+      for p in collection.products
+        if p.price > max_price_cents
+          assign max_price_cents = p.price
+        endif
+        if p.vendor != blank
+          assign v_token = '|' | append: p.vendor | append: '|'
+          unless all_vendors contains v_token
+            assign all_vendors = all_vendors | append: v_token
+          endunless
+        endif
+        if p.type != blank
+          assign t_token = '|' | append: p.type | append: '|'
+          unless all_types contains t_token
+            assign all_types = all_types | append: t_token
+          endunless
+        endif
+      endfor
+      assign max_price = max_price_cents | divided_by: 100.0 | ceil
+      assign vendor_list = all_vendors | split: '|' | uniq | sort
+      assign type_list = all_types | split: '|' | uniq | sort
+    -%}
 
-    <form action="{{ collection.url }}" method="get" class="gv-search__filters-form">
-      <div class="gv-search__toolbar">
-        <div class="gv-search__filters">
-          {% for filter in collection.filters %}
-            <details class="gv-search__filter">
-              <summary class="flex-between">
-                <span>
-                  {{ filter.label | escape }}
-                  {% if filter.active_values.size > 0 %}
-                    ({{ filter.active_values.size }})
-                  {% endif %}
-                </span>
-                {% render 'icons', icon_name: 'chevron-down', icon_size: 14 %}
-              </summary>
+    <div class="gv-collection-layout" data-gv-collection>
+      {% comment %} START: Filter Sidebar Card - Built directly from collection.products {% endcomment %}
+      <aside class="gv-sidebar-filters">
+        <form data-filter-form>
+          {% comment %} START: Sidebar Header - Title and Clear All button {% endcomment %}
+          <div class="gv-sidebar-filters__header">
+            <h2>FILTERS</h2>
+            <button type="button" class="gv-sidebar-filters__clear" data-filter-clear>CLEAR ALL</button>
+          </div>
+          {% comment %} END: Sidebar Header {% endcomment %}
 
-              <div class="gv-search__filter-panel">
-                {% case filter.type %}
-                  {% when 'boolean', 'list' %}
-                    <ul class="gv-search__filter-list">
-                      {% for value in filter.values %}
-                        <li>
-                          <label class="gv-search__checkbox">
-                            <input
-                              type="checkbox"
-                              name="{{ value.param_name }}"
-                              value="{{ value.value | escape }}"
-                              {% if value.active %}
-                                checked
-                              {% endif %}
-                              {% if value.count == 0 and value.active == false %}
-                                disabled
-                              {% endif %}
-                              onchange="this.form.submit()"
-                            >
-                            <span>{{ value.label | escape }} ({{ value.count }})</span>
-                          </label>
-                        </li>
-                      {% endfor %}
-                    </ul>
-
-                  {% when 'price_range' %}
-                    <div class="gv-search__price-range">
-                      <label>
-                        <span>Min ({{ cart.currency.symbol }})</span>
-                        <input
-                          type="number"
-                          name="{{ filter.min_value.param_name }}"
-                          min="0"
-                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                          {% if filter.min_value.value %}
-                            value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"
-                          {% endif %}
-                          placeholder="0"
-                        >
-                      </label>
-                      <label>
-                        <span>Max ({{ cart.currency.symbol }})</span>
-                        <input
-                          type="number"
-                          name="{{ filter.max_value.param_name }}"
-                          min="0"
-                          max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                          {% if filter.max_value.value %}
-                            value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"
-                          {% endif %}
-                          placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
-                        >
-                      </label>
-                      <button type="submit" class="btn btn-outline gv-search__apply">Apply</button>
-                    </div>
-                {% endcase %}
-              </div>
-            </details>
-          {% endfor %}
-        </div>
-
-        <div class="gv-search__sort">
-          <label for="Collection-SortBy">Sort by</label>
-          <select id="Collection-SortBy" name="sort_by" onchange="this.form.submit()">
-            {% for option in collection.sort_options %}
-              <option
-                value="{{ option.value | escape }}"
-                {% if option.value == sort_by %}
-                  selected
-                {% endif %}
-              >
-                {{ option.name | escape }}
-              </option>
-            {% endfor %}
-          </select>
-        </div>
-      </div>
-
-      {% assign has_active_filters = false %}
-      {% for filter in collection.filters %}
-        {% if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null %}
-          {% assign has_active_filters = true %}
-        {% endif %}
-      {% endfor %}
-
-      {% if has_active_filters %}
-        <div class="gv-search__active-filters">
-          {% for filter in collection.filters %}
-            {% for value in filter.active_values %}
-              <a href="{{ value.url_to_remove }}" class="gv-search__chip">
-                {{ filter.label | escape }}: {{ value.label | escape }} &times;
-              </a>
-            {% endfor %}
-            {% if filter.type == 'price_range' %}
-              {% if filter.min_value.value != null or filter.max_value.value != null %}
-                <a href="{{ filter.url_to_remove }}" class="gv-search__chip">
-                  {{ filter.min_value.value | default: 0 | money }} -
-                  {{ filter.max_value.value | default: filter.range_max | money }} &times;
-                </a>
-              {% endif %}
-            {% endif %}
-          {% endfor %}
-          <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="gv-search__clear">Clear all</a>
-        </div>
-      {% endif %}
-    </form>
-
-    {% paginate collection.products by section.settings.products_per_page %}
-      {% if collection.products.size > 0 %}
-        <div class="gv-product-grid">
-          {% for product in collection.products %}
-            <div class="gv-product-card">
-              {% if product.featured_image != blank %}
-                <a href="{{ product.url }}" class="gv-product-card__media">
-                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
-                </a>
-              {% endif %}
-              <div class="gv-product-card__info">
-                <h3>
-                  <a href="{{ product.url }}">{{ product.title | escape }}</a>
-                </h3>
-                <p class="gv-product-card__price">{{ product.price | money }}</p>
-                <div class="gv-product-card__actions">
-                  <a class="btn btn-outline gv-product-card__btn" href="{{ product.url }}">
-                    View Details
-                  </a>
-                  {% form 'product', product, class: 'gv-product-card__form' %}
-                    <input
-                      type="hidden"
-                      name="id"
-                      value="{{ product.selected_or_first_available_variant.id }}"
-                    >
-                    <button
-                      type="submit"
-                      class="btn btn-primary gv-product-card__btn"
-                      {% unless product.available %}disabled{% endunless %}
-                    >
-                      {% if product.available %}
-                        {{ 'products.product.add_to_cart' | t }}
-                      {% else %}
-                        Sold out
-                      {% endif %}
-                    </button>
-                  {% endform %}
-                </div>
+          {% comment %} START: Price Filter Slider {% endcomment %}
+          {% if max_price > 0 %}
+            <div class="gv-sidebar-filters__group">
+              <h3>Price</h3>
+              <div class="gv-sidebar-price" data-sidebar-price>
+                <p class="gv-sidebar-price__text">
+                  {{ cart.currency.symbol }}0 – {{ cart.currency.symbol -}}
+                  <span data-price-max-label>{{ max_price }}</span>
+                </p>
+                <input
+                  type="range"
+                  name="max_price"
+                  min="0"
+                  max="{{ max_price }}"
+                  value="{{ max_price }}"
+                  data-price-max-input
+                  aria-label="Maximum price"
+                >
               </div>
             </div>
-          {% endfor %}
-        </div>
+          {% endif %}
+          {% comment %} END: Price Filter Slider {% endcomment %}
 
-        {% if paginate.pages > 1 %}
-          <nav class="gv-search__pagination" aria-label="Pagination">
-            {{ paginate | default_pagination }}
-          </nav>
-        {% endif %}
-      {% else %}
-        <p class="gv-search__empty">No products found in this collection.</p>
-      {% endif %}
-    {% endpaginate %}
+          {% comment %} START: Brand (Vendor) Filter {% endcomment %}
+          {% assign has_vendors = false %}
+          {% for v in vendor_list -%}
+            {%- if v != blank %}{% assign has_vendors = true %}{% endif -%}
+          {%- endfor %}
+          {% if has_vendors %}
+            <div class="gv-sidebar-filters__group">
+              <h3>Brand</h3>
+              <ul class="gv-sidebar-filters__list">
+                {% for v in vendor_list %}
+                  {% if v != blank %}
+                    <li>
+                      <label class="gv-sidebar-filters__checkbox">
+                        <input type="checkbox" name="vendor" value="{{ v | escape }}">
+                        <span>{{ v | escape }}</span>
+                      </label>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          {% comment %} END: Brand (Vendor) Filter {% endcomment %}
+
+          {% comment %} START: Product Type Filter {% endcomment %}
+          {% assign has_types = false %}
+          {% for t in type_list -%}
+            {%- if t != blank %}{% assign has_types = true %}{% endif -%}
+          {%- endfor %}
+          {% if has_types %}
+            <div class="gv-sidebar-filters__group">
+              <h3>Product type</h3>
+              <ul class="gv-sidebar-filters__list">
+                {% for t in type_list %}
+                  {% if t != blank %}
+                    <li>
+                      <label class="gv-sidebar-filters__checkbox">
+                        <input type="checkbox" name="type" value="{{ t | escape }}">
+                        <span>{{ t | escape }}</span>
+                      </label>
+                    </li>
+                  {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+          {% comment %} END: Product Type Filter {% endcomment %}
+
+          {% comment %} START: Availability Filter {% endcomment %}
+          <div class="gv-sidebar-filters__group">
+            <h3>Availability</h3>
+            <ul class="gv-sidebar-filters__list">
+              <li>
+                <label class="gv-sidebar-filters__checkbox">
+                  <input type="checkbox" name="available" value="true">
+                  <span>In stock</span>
+                </label>
+              </li>
+              <li>
+                <label class="gv-sidebar-filters__checkbox">
+                  <input type="checkbox" name="available" value="false">
+                  <span>Out of stock</span>
+                </label>
+              </li>
+            </ul>
+          </div>
+          {% comment %} END: Availability Filter {% endcomment %}
+
+          {% comment %} START: Apply Button {% endcomment %}
+          <button type="submit" class="btn btn-primary gv-sidebar-filters__apply">APPLY FILTERS</button>
+          {% comment %} END: Apply Button {% endcomment %}
+        </form>
+      </aside>
+      {% comment %} END: Filter Sidebar Card {% endcomment %}
+
+      {% comment %} START: Right Content Column - Sort bar + product grid {% endcomment %}
+      <div class="gv-collection-main">
+        {% comment %} START: Sort Toolbar {% endcomment %}
+        <form action="{{ collection.url }}" method="get" class="gv-search__toolbar">
+          <div class="gv-search__sort">
+            <label for="Collection-SortBy">{{ 'search.sort_by' | t }}</label>
+            <select id="Collection-SortBy" name="sort_by" onchange="this.form.submit()">
+              {% for option in collection.sort_options %}
+                <option
+                  value="{{ option.value | escape }}"
+                  {% if option.value == sort_by %}
+                    selected
+                  {% endif %}
+                >
+                  {{ option.name | escape }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+        </form>
+        {% comment %} END: Sort Toolbar {% endcomment %}
+
+        {% comment %} START: Product Grid - Loads up to 250 collection products so client-side filters match all pages {% endcomment %}
+        {% paginate collection.products by 250 %}
+          {% if collection.products.size > 0 %}
+            <div class="gv-product-grid">
+              {% for product in collection.products %}
+                {% comment %} START: Product Card - Shows image, title, price, View Details link, and Add to Cart form {% endcomment %}
+                <div
+                  class="gv-product-card"
+                  data-product-card
+                  data-vendor="{{ product.vendor | escape }}"
+                  data-type="{{ product.type | escape }}"
+                  data-price="{{ product.price | divided_by: 100.0 }}"
+                  data-available="{{ product.available }}"
+                >
+                  {% comment %} START: Product Image - Renders featured image linking to product page {% endcomment %}
+                  {% if product.featured_image != blank %}
+                    <a href="{{ product.url }}" class="gv-product-card__media">
+                      {{
+                        product.featured_image
+                        | image_url: width: 600
+                        | image_tag: loading: 'lazy', alt: product.title
+                      }}
+                    </a>
+                  {% endif %}
+                  {% comment %} END: Product Image {% endcomment %}
+
+                  {% comment %} START: Product Info & Actions - Title, price, View Details button, and Add to Cart button {% endcomment %}
+                  <div class="gv-product-card__info">
+                    <h3>
+                      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+                    </h3>
+                    <p class="gv-product-card__price">{{ product.price | money }}</p>
+                    <div class="gv-product-card__actions">
+                      <a class="btn btn-outline gv-product-card__btn" href="{{ product.url }}">
+                        {{ 'products.product.view_details' | t }}
+                      </a>
+                      {% comment %} START: Add to Cart Form - Submits first available variant ID to cart (intercepted by cart drawer) {% endcomment %}
+                      {% form 'product', product, class: 'gv-product-card__form' %}
+                        <input
+                          type="hidden"
+                          name="id"
+                          value="{{ product.selected_or_first_available_variant.id }}"
+                        >
+                        <button
+                          type="submit"
+                          class="btn btn-primary gv-product-card__btn"
+                          {% unless product.available %}
+                            disabled
+                          {% endunless %}
+                        >
+                          {% if product.available %}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {% else %}
+                            {{ 'products.product.sold_out' | t }}
+                          {% endif %}
+                        </button>
+                      {% endform %}
+                      {% comment %} END: Add to Cart Form {% endcomment %}
+                    </div>
+                  </div>
+                  {% comment %} END: Product Info & Actions {% endcomment %}
+                </div>
+                {% comment %} END: Product Card {% endcomment %}
+              {% endfor %}
+            </div>
+            <p class="gv-search__empty" data-filter-empty hidden>No products match the selected filters.</p>
+
+            {% comment %} START: Pagination Controls - Managed by client-side filter script {% endcomment %}
+            <nav class="gv-search__pagination" data-pagination aria-label="Pagination"></nav>
+            {% comment %} END: Pagination Controls {% endcomment %}
+          {% else %}
+            {% comment %} START: Empty Collection Message - Shown when no products exist in the collection {% endcomment %}
+            <p class="gv-search__empty">No products found in this collection.</p>
+            {% comment %} END: Empty Collection Message {% endcomment %}
+          {% endif %}
+        {% endpaginate %}
+        {% comment %} END: Product Grid {% endcomment %}
+      </div>
+      {% comment %} END: Right Content Column {% endcomment %}
+    </div>
+    {% comment %} END: Collection Layout {% endcomment %}
   </div>
 </section>
+{% comment %} END: Collection Section Wrapper {% endcomment %}
 
+{% comment %} START: Client-Side Filter Script - Filters cards without Search & Discovery {% endcomment %}
+<script>
+  document.querySelectorAll('[data-gv-collection]').forEach((root) => {
+    const form = root.querySelector('[data-filter-form]');
+    const clearBtn = root.querySelector('[data-filter-clear]');
+    const cards = Array.from(root.querySelectorAll('[data-product-card]'));
+    const emptyMsg = root.querySelector('[data-filter-empty]');
+    const paginationEl = root.querySelector('[data-pagination]');
+    const priceInput = root.querySelector('[data-price-max-input]');
+    const priceLabel = root.querySelector('[data-price-max-label]');
+    const perPage = {{ section.settings.products_per_page | default: 12 }};
+    let filteredCards = cards;
+    let currentPage = 1;
+
+    function updateSlider() {
+      if (!priceInput) return;
+      const pct = priceInput.max > 0 ? (priceInput.value / priceInput.max) * 100 : 100;
+      priceInput.style.background = `linear-gradient(to right, rgb(var(--color-accent)) ${pct}%, rgba(var(--color-text), 0.16) ${pct}%)`;
+      if (priceLabel) priceLabel.textContent = priceInput.value;
+    }
+
+    function renderPagination(totalPages) {
+      if (!paginationEl) return;
+      paginationEl.innerHTML = '';
+      if (totalPages <= 1) return;
+
+      const addBtn = (label, page, isCurrent) => {
+        if (isCurrent) {
+          const span = document.createElement('span');
+          span.className = 'current';
+          span.textContent = label;
+          paginationEl.appendChild(span);
+          return;
+        }
+        const a = document.createElement('a');
+        a.href = '#';
+        a.textContent = label;
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          currentPage = page;
+          renderPage();
+          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        paginationEl.appendChild(a);
+      };
+
+      if (currentPage > 1) addBtn('« Previous', currentPage - 1, false);
+      for (let i = 1; i <= totalPages; i++) addBtn(String(i), i, i === currentPage);
+      if (currentPage < totalPages) addBtn('Next »', currentPage + 1, false);
+    }
+
+    function renderPage() {
+      const totalPages = Math.ceil(filteredCards.length / perPage);
+      if (currentPage > totalPages) currentPage = Math.max(1, totalPages);
+      const start = (currentPage - 1) * perPage;
+      const end = start + perPage;
+
+      cards.forEach((card) => {
+        card.hidden = true;
+      });
+      filteredCards.slice(start, end).forEach((card) => {
+        card.hidden = false;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = filteredCards.length > 0;
+      renderPagination(totalPages);
+    }
+
+    function applyFilters() {
+      const data = new FormData(form);
+      const maxPrice = priceInput ? Number(priceInput.value) : Infinity;
+      const vendors = data.getAll('vendor');
+      const types = data.getAll('type');
+      const avail = data.getAll('available');
+
+      filteredCards = cards.filter((card) => {
+        const price = Number(card.dataset.price);
+        const matchPrice = price <= maxPrice;
+        const matchVendor = vendors.length === 0 || vendors.includes(card.dataset.vendor);
+        const matchType = types.length === 0 || types.includes(card.dataset.type);
+        const matchAvail = avail.length === 0 || avail.includes(card.dataset.available);
+        return matchPrice && matchVendor && matchType && matchAvail;
+      });
+
+      currentPage = 1;
+      renderPage();
+    }
+
+    if (priceInput) {
+      priceInput.addEventListener('input', updateSlider);
+      updateSlider();
+    }
+
+    renderPage();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applyFilters();
+    });
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        form.reset();
+        if (priceInput) priceInput.value = priceInput.max;
+        updateSlider();
+        applyFilters();
+      });
+    }
+  });
+</script>
+{% comment %} END: Client-Side Filter Script {% endcomment %}
+
+{% comment %} START: Section Schema - Theme Editor settings for color scheme, products per page, and spacing {% endcomment %}
 {% schema %}
 {
   "name": "Collection grid",
@@ -235,3 +416,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

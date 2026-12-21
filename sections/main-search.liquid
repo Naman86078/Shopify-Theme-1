@@ -16,10 +16,10 @@
           type="search"
           name="q"
           value="{{ search.terms | escape }}"
-          placeholder="Search gear, controllers, accessories..."
-          aria-label="Search"
+          placeholder="{{ 'search.placeholder' | t }}"
+          aria-label="{{ 'search.submit' | t }}"
         >
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary">{{ 'search.submit' | t }}</button>
       </form>
     </div>
 
@@ -31,7 +31,88 @@
         <input type="hidden" name="options[prefix]" value="last">
 
         <div class="gv-search__toolbar">
-          <div class="gv-search__filters">
+          <div class="gv-search__filters" data-search-filters>
+            {%- liquid
+              assign s_vendors = ''
+              assign s_types = ''
+              for item in search.results
+                if item.object_type == 'product'
+                  if item.vendor != blank
+                    assign v_token = '|' | append: item.vendor | append: '|'
+                    unless s_vendors contains v_token
+                      assign s_vendors = s_vendors | append: v_token
+                    endunless
+                  endif
+                  if item.type != blank
+                    assign t_token = '|' | append: item.type | append: '|'
+                    unless s_types contains t_token
+                      assign s_types = s_types | append: t_token
+                    endunless
+                  endif
+                endif
+              endfor
+              assign s_vendor_list = s_vendors | split: '|' | uniq | sort
+              assign s_type_list = s_types | split: '|' | uniq | sort
+            -%}
+
+            {% comment %} START: Company (Vendor) Filter - No Search & Discovery needed {% endcomment %}
+            {% assign has_s_vendors = false %}
+            {% for v in s_vendor_list -%}
+              {%- if v != blank %}{% assign has_s_vendors = true %}{% endif -%}
+            {%- endfor %}
+            {% if has_s_vendors %}
+              <details class="gv-search__filter">
+                <summary class="flex-between">
+                  <span>Company</span>
+                  {% render 'icons', icon_name: 'chevron-down', icon_size: 14 %}
+                </summary>
+                <div class="gv-search__filter-panel">
+                  <ul class="gv-search__filter-list">
+                    {% for v in s_vendor_list %}
+                      {% if v != blank %}
+                        <li>
+                          <label class="gv-search__checkbox">
+                            <input type="checkbox" value="{{ v | escape }}" data-search-filter="vendor">
+                            <span>{{ v | escape }}</span>
+                          </label>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </div>
+              </details>
+            {% endif %}
+            {% comment %} END: Company (Vendor) Filter {% endcomment %}
+
+            {% comment %} START: Product Type Filter - No Search & Discovery needed {% endcomment %}
+            {% assign has_s_types = false %}
+            {% for t in s_type_list -%}
+              {%- if t != blank %}{% assign has_s_types = true %}{% endif -%}
+            {%- endfor %}
+            {% if has_s_types %}
+              <details class="gv-search__filter">
+                <summary class="flex-between">
+                  <span>Product type</span>
+                  {% render 'icons', icon_name: 'chevron-down', icon_size: 14 %}
+                </summary>
+                <div class="gv-search__filter-panel">
+                  <ul class="gv-search__filter-list">
+                    {% for t in s_type_list %}
+                      {% if t != blank %}
+                        <li>
+                          <label class="gv-search__checkbox">
+                            <input type="checkbox" value="{{ t | escape }}" data-search-filter="type">
+                            <span>{{ t | escape }}</span>
+                          </label>
+                        </li>
+                      {% endif %}
+                    {% endfor %}
+                  </ul>
+                </div>
+              </details>
+            {% endif %}
+            {% comment %} END: Product Type Filter {% endcomment %}
+
             {% for filter in search.filters %}
               <details class="gv-search__filter">
                 <summary class="flex-between">
@@ -97,7 +178,7 @@
                             placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
                           >
                         </label>
-                        <button type="submit" class="btn btn-outline gv-search__apply">Apply</button>
+                        <button type="submit" class="btn btn-outline gv-search__apply">{{ 'search.apply' | t }}</button>
                       </div>
                   {% endcase %}
                 </div>
@@ -106,7 +187,7 @@
           </div>
 
           <div class="gv-search__sort">
-            <label for="Search-SortBy">Sort by</label>
+            <label for="Search-SortBy">{{ 'search.sort_by' | t }}</label>
             <select id="Search-SortBy" name="sort_by" onchange="this.form.submit()">
               {% for option in search.sort_options %}
                 <option
@@ -150,7 +231,7 @@
               href="{{ routes.search_url }}?q={{ search.terms | url_encode }}&sort_by={{ sort_by }}"
               class="gv-search__clear"
             >
-              Clear all
+              {{ 'search.clear_all' | t }}
             </a>
           </div>
         {% endif %}
@@ -165,25 +246,63 @@
           </p>
           <div class="gv-product-grid">
             {% for item in search.results %}
-              <a class="gv-product-card" href="{{ item.url }}">
+              <div
+                class="gv-product-card"
+                data-search-card
+                data-vendor="{{ item.vendor | escape }}"
+                data-type="{{ item.type | escape }}"
+              >
                 {% if item.object_type == 'product' and item.featured_image != blank %}
-                  {{ item.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  <a href="{{ item.url }}" class="gv-product-card__media">
+                    {{ item.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  </a>
                 {% elsif item.image != blank %}
-                  {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  <a href="{{ item.url }}" class="gv-product-card__media">
+                    {{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  </a>
                 {% endif %}
                 <div class="gv-product-card__info">
-                  <h3>{{ item.title | escape }}</h3>
+                  <h3>
+                    <a href="{{ item.url }}">{{ item.title | escape }}</a>
+                  </h3>
                   {% if item.object_type == 'product' %}
                     <p class="gv-product-card__price">{{ item.price | money }}</p>
-                    <span>View Product →</span>
+                    <div class="gv-product-card__actions">
+                      <a class="btn btn-outline gv-product-card__btn" href="{{ item.url }}">
+                        {{- 'products.product.view_details' | t -}}
+                      </a>
+                      {% form 'product', item, class: 'gv-product-card__form' %}
+                        <input
+                          type="hidden"
+                          name="id"
+                          value="{{ item.selected_or_first_available_variant.id }}"
+                        >
+                        <button
+                          type="submit"
+                          class="btn btn-primary gv-product-card__btn"
+                          {% unless item.available %}
+                            disabled
+                          {% endunless %}
+                        >
+                          {% if item.available %}
+                            {{ 'products.product.add_to_cart' | t }}
+                          {% else %}
+                            {{ 'products.product.sold_out' | t }}
+                          {% endif %}
+                        </button>
+                      {% endform %}
+                    </div>
                   {% else %}
                     <p class="gv-search__excerpt">{{ item.content | strip_html | truncate: 100 }}</p>
-                    <span>Read More →</span>
+                    <a class="btn btn-outline gv-product-card__btn" href="{{ item.url }}">
+                      {{- 'search.read_more' | t -}}
+                    </a>
                   {% endif %}
                 </div>
-              </a>
+              </div>
             {% endfor %}
           </div>
+          <p class="gv-search__empty" data-search-filter-empty hidden>No results match the selected filters.</p>
 
           {% if paginate.pages > 1 %}
             <nav class="gv-search__pagination" aria-label="Pagination">
@@ -197,6 +316,38 @@
     {% endif %}
   </div>
 </section>
+
+{% comment %} START: Search Company & Product Type Filter Script {% endcomment %}
+<script>
+  document.querySelectorAll('[data-search-filters]').forEach((wrap) => {
+    const inputs = wrap.querySelectorAll('[data-search-filter]');
+    if (!inputs.length) return;
+    const section = wrap.closest('.gv-search');
+    const cards = section.querySelectorAll('[data-search-card]');
+    const emptyMsg = section.querySelector('[data-search-filter-empty]');
+
+    function applySearchFilters() {
+      const vendors = Array.from(wrap.querySelectorAll('input[data-search-filter="vendor"]:checked')).map(
+        (i) => i.value,
+      );
+      const types = Array.from(wrap.querySelectorAll('input[data-search-filter="type"]:checked')).map((i) => i.value);
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const matchVendor = vendors.length === 0 || vendors.includes(card.dataset.vendor);
+        const matchType = types.length === 0 || types.includes(card.dataset.type);
+        const show = matchVendor && matchType;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+
+      if (emptyMsg) emptyMsg.hidden = visible > 0;
+    }
+
+    inputs.forEach((input) => input.addEventListener('change', applySearchFilters));
+  });
+</script>
+{% comment %} END: Search Company & Product Type Filter Script {% endcomment %}
 
 {% schema %}
 {

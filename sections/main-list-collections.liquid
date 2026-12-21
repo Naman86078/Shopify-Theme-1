@@ -1,0 +1,98 @@
+<section
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
+  style="
+    --padding-top: {{ section.settings.padding_top }}rem;
+    --padding-bottom: {{ section.settings.padding_bottom }}rem;
+  "
+>
+  <div class="gv-collection__inner page-width">
+    <div class="gv-collection__header">
+      <h1>{{ section.settings.heading | escape }}</h1>
+    </div>
+
+    {% paginate collections by section.settings.collections_per_page %}
+      <div class="gv-product-grid">
+        {% for collection in collections %}
+          <div class="gv-product-card">
+            <a href="{{ collection.url }}" class="gv-product-card__media">
+              {% if collection.image != blank %}
+                {{ collection.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: collection.title }}
+              {% elsif collection.products.first.featured_image != blank %}
+                {{
+                  collection.products.first.featured_image
+                  | image_url: width: 600
+                  | image_tag: loading: 'lazy', alt: collection.title
+                }}
+              {% else %}
+                {{ 'collection-1' | placeholder_svg_tag }}
+              {% endif %}
+            </a>
+            <div class="gv-product-card__info">
+              <h3>
+                <a href="{{ collection.url }}">{{ collection.title | escape }}</a>
+              </h3>
+              <p class="gv-search__excerpt">{{ collection.products_count }} products</p>
+              <a href="{{ collection.url }}" class="btn btn-outline gv-product-card__btn">Explore</a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% if paginate.pages > 1 %}
+        <nav class="gv-search__pagination" aria-label="Pagination">
+          {{ paginate | default_pagination }}
+        </nav>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Collections"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_page",
+      "label": "Collections per page",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "unit": "rem",
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

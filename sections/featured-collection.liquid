@@ -22,7 +22,7 @@
               </p>
               <div class="gv-product-card__actions">
                 <a class="btn btn-outline gv-product-card__btn" href="{{ product.url }}">
-                  View Details
+                  {{ 'products.product.view_details' | t }}
                 </a>
                 {% form 'product', product, class: 'gv-product-card__form' %}
                   <input
@@ -38,7 +38,7 @@
                     {% if product.available %}
                       {{ 'products.product.add_to_cart' | t }}
                     {% else %}
-                      Sold out
+                      {{ 'products.product.sold_out' | t }}
                     {% endif %}
                   </button>
                 {% endform %}
@@ -49,7 +49,7 @@
           <p>No products found in this collection.</p>
         {% endfor %}
       </div>
-      <a class="gv-collection-button" href="{{ featured_collection.url }}"> Explore collection </a>
+      <a class="gv-collection-button" href="{{ routes.collections_url }}"> Explore collection </a>
     {% else %}
       <p>Select a collection in the theme editor</p>
     {% endif %}

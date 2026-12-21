@@ -15,7 +15,8 @@
     "product": {
       "add_to_cart": "Ajouter au panier",
       "quantity": "Quantité",
-      "sold_out": "Épuisé"
+      "sold_out": "Épuisé",
+      "view_details": "Voir les détails"
     }
   },
   "cart": {
@@ -23,5 +24,18 @@
       "cart_title": "Votre panier",
       "empty": "Votre panier est vide"
     }
+  },
+  "search": {
+    "placeholder": "Rechercher du matériel, manettes, accessoires...",
+    "submit": "Rechercher",
+    "sort_by": "Trier par",
+    "apply": "Appliquer",
+    "clear_all": "Tout effacer",
+    "read_more": "Lire la suite →"
+  },
+  "newsletter": {
+    "email_placeholder": "Entrez votre e-mail",
+    "button_label": "Rejoindre",
+    "success": "Abonnement réussi."
   }
 }
