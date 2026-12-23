@@ -13,6 +13,7 @@
       "type": "hero-banner",
       "name": "Hero banner",
       "settings": {
+        "color_scheme": "scheme-1",
         "banner": "shopify://shop_images/698583.png",
         "heading_text": "GEAR UP. GAME ON.",
         "description_text": "From everyday gaming to competitive play, discover gear that fits your style.",
@@ -31,25 +32,25 @@
         "caption_9XCxpf": {
           "type": "caption",
           "settings": {
-            "caption": "<h3><strong>GAMING TECH</strong></h3><p></p>"
+            "caption": "<p><strong>YOUR NEXT LEVEL STARTS HERE</strong></p><p></p>"
           }
         },
         "heading_TFYwy9": {
           "type": "heading",
           "settings": {
-            "heading": ""
+            "heading": "<p>BUILT FOR GAMERS. DESIGNED FOR VICTORY.</p>"
           }
         },
         "sub_heading_GYXKXU": {
           "type": "sub_heading",
           "settings": {
-            "sub_heading": "<p>This is the place to enter a relevant sub-heading text.</p>"
+            "sub_heading": "<p>Upgrade Your Setup. Elevate Your Game.</p>"
           }
         },
         "description_rhpUbU": {
           "type": "description",
           "settings": {
-            "description": "<p>This is your changes to pursuade your customers by explaining them about the heading.</p>"
+            "description": "<p>Welcome to GamingVault, your destination for gaming gear that takes every session to the next level. Explore powerful graphics cards, precision gaming peripherals, immersive headsets, responsive controllers and premium gaming accessories. Whether you're building your dream setup or upgrading your current gear, discover the technology that brings your gaming ambitions to life.</p>"
           }
         },
         "buttons_tPNdX6": {
@@ -71,15 +72,93 @@
       ],
       "name": "t:sections.richtext.name",
       "settings": {
-        "section_bg": "scheme-1",
+        "section_bg": "scheme-2",
         "inner_bg": "scheme-1",
         "padding_top": 3,
         "padding_bottom": 3,
         "padding_inner": 3
       }
     },
+    "collection_tabs_xidJft": {
+      "type": "collection-tabs",
+      "blocks": {
+        "tab_dF6f87": {
+          "type": "tab",
+          "settings": {
+            "title": "New Arrivals",
+            "products": [
+              "corsair-icue-h150i-elite-360mm-liquid-cpu-cooler",
+              "autonomous-ergochair-gaming-edition",
+              "corsair-rm850x-850w-80-gold-power-supply",
+              "corsair-vengeance-32gb-ddr5-6000-ram-kit",
+              "elgato-stream-deck-mk-2"
+            ],
+            "tab_id": "new_arrivals"
+          }
+        },
+        "tab_aF4Qx7": {
+          "type": "tab",
+          "settings": {
+            "title": "Featured Products",
+            "products": [
+              "nvidia-geforce-rtx-4070-super-12gb-graphics-card",
+              "xbox-wireless-controller",
+              "elgato-stream-deck-mk-2",
+              "autonomous-ergochair-gaming-edition",
+              "hyperx-quadcast-s-usb-microphone",
+              "keychron-q1-pro-custom-mechanical-keyboard",
+              "lian-li-lancool-216-argb-mid-tower-case",
+              "steelseries-arctis-nova-pro-wireless-headset"
+            ],
+            "tab_id": "featured_products"
+          }
+        },
+        "tab_mU4MAK": {
+          "type": "tab",
+          "settings": {
+            "title": "Best Sellers",
+            "products": [
+              "amd-ryzen-5-7600x-processor",
+              "amd-ryzen-7-7800x3d-processor",
+              "intel-core-i5-14600k-processor",
+              "intel-core-i7-14700k-processor",
+              "corsair-icue-h150i-elite-360mm-liquid-cpu-cooler",
+              "corsair-vengeance-32gb-ddr5-6000-ram-kit"
+            ],
+            "tab_id": "best_sellers"
+          }
+        },
+        "tab_mAy6Te": {
+          "type": "tab",
+          "settings": {
+            "title": "Trending Products",
+            "products": [
+              "xbox-wireless-controller",
+              "sony-dualsense-wireless-controller",
+              "steelseries-aerox-5-wireless-gaming-mouse",
+              "steelseries-arctis-nova-pro-wireless-headset",
+              "steelseries-qck-heavy-xxl-mouse-pad"
+            ],
+            "tab_id": "trending_products"
+          }
+        }
+      },
+      "block_order": [
+        "tab_dF6f87",
+        "tab_aF4Qx7",
+        "tab_mU4MAK",
+        "tab_mAy6Te"
+      ],
+      "name": "Collection tabs",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "heading": "GEAR UP BROSKIEE......",
+        "products_to_show": 4
+      }
+    },
     "featured_collection_tXGfVr": {
       "type": "featured-collection",
+      "disabled": true,
       "name": "GV Featured Collection",
       "settings": {
         "heading": "Gear Up for Victory",
@@ -87,11 +166,65 @@
         "products_to_show": 8,
         "color_scheme": ""
       }
+    },
+    "why_choose_us_YnFknF": {
+      "type": "why-choose-us",
+      "blocks": {
+        "feature_CPjBNT": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "100% Genuine Gear",
+            "description": "Factory-sealed hardware sourced directly from authorized gaming brands."
+          }
+        },
+        "feature_dd7p9a": {
+          "type": "feature",
+          "settings": {
+            "icon": "truck",
+            "title": "Fast Pan-India Delivery",
+            "description": "Protective anti-static packaging with quick, insured doorstep shipping."
+          }
+        },
+        "feature_JEcagw": {
+          "type": "feature",
+          "settings": {
+            "icon": "award",
+            "title": "Official Brand Warranty",
+            "description": "Full manufacturer warranty coverage on GPUs, CPUs, monitors, and peripherals."
+          }
+        },
+        "feature_n8AKct": {
+          "type": "feature",
+          "settings": {
+            "icon": "headset",
+            "title": "24/7 Gamer Support",
+            "description": "Real PC builders ready to help with compatibility, upgrades, and orders."
+          }
+        }
+      },
+      "block_order": [
+        "feature_CPjBNT",
+        "feature_dd7p9a",
+        "feature_JEcagw",
+        "feature_n8AKct"
+      ],
+      "name": "Why choose GamingVault",
+      "settings": {
+        "color_scheme": "",
+        "eyebrow": "THE GAMINGVAULT EDGE",
+        "heading": "Why Choose GamingVault?",
+        "subheading": "Pro-grade hardware, verified authenticity, and support built for real gamers.",
+        "padding_top": 4,
+        "padding_bottom": 4
+      }
     }
   },
   "order": [
     "hero_banner_gCyNDx",
     "richtext_YUDRBD",
-    "featured_collection_tXGfVr"
+    "collection_tabs_xidJft",
+    "featured_collection_tXGfVr",
+    "why_choose_us_YnFknF"
   ]
 }

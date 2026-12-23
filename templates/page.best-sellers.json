@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "tab-products",
+      "settings": { "tab_id": "best_sellers", "heading": "Best Sellers", "color_scheme": "scheme-1" }
+    }
+  },
+  "order": ["main"]
+}

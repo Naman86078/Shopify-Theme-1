@@ -1,12 +1,16 @@
-{% comment %} START: Announcement Bar - Displays top promotional banner text {% endcomment %}
-<div class="color-scheme color-{{ section.settings.color_scheme.id }} announcement-bar py-2 text-center">
+{% comment %} START: Announcement Bar - Displays dynamic promotional banner text with optional link {% endcomment %}
+<div class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} announcement-bar py-2 text-center">
   <div class="announcement-bar__inner page-width">
-    <p>YOUR GAME. YOUR RULES.</p>
+    {% if section.settings.link != blank %}
+      <a href="{{ section.settings.link }}">{{ section.settings.text | escape }}</a>
+    {% else %}
+      <p>{{ section.settings.text | escape }}</p>
+    {% endif %}
   </div>
 </div>
 {% comment %} END: Announcement Bar {% endcomment %}
 
-{% comment %} START: Section Schema - Theme Editor color scheme setting {% endcomment %}
+{% comment %} START: Section Schema - Theme Editor settings for color scheme, text, and optional link {% endcomment %}
 {% schema %}
 {
   "name": "Announcement bar",
@@ -17,6 +21,12 @@
       "id": "color_scheme",
       "label": "Color scheme",
       "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Announcement text",
+      "default": "YOUR GAME. YOUR RULES."
     }
   ]
 }

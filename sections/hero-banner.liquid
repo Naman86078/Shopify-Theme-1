@@ -9,7 +9,7 @@
 
 {% comment %} START: Hero Banner Wrapper - Applies spacing, margin, and image focal position CSS variables {% endcomment %}
 <div
-  class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}"
+  class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} hero-banner page-width{% if full_width_section %} page-width--full{% endif %}"
   style="
     --padding-top: {{ section.settings.padding_top }}rem;
     --padding-bottom: {{ section.settings.padding_bottom }}rem;
@@ -44,6 +44,12 @@
   "name": "Hero banner",
   "tag": "section",
   "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
     {
       "type": "image_picker",
       "id": "banner",

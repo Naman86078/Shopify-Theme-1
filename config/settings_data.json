@@ -17,6 +17,38 @@
     "border_radius": 8,
     "logo": "shopify://shop_images/Neon_Vault_Gaming_Emblem.png",
     "favicon": "shopify://shop_images/Neon_GamingVault_Emblem.png",
+    "gv_new_arrivals_products": [
+      "corsair-icue-h150i-elite-360mm-liquid-cpu-cooler",
+      "autonomous-ergochair-gaming-edition",
+      "corsair-rm850x-850w-80-gold-power-supply",
+      "corsair-vengeance-32gb-ddr5-6000-ram-kit",
+      "elgato-stream-deck-mk-2"
+    ],
+    "gv_featured_products": [
+      "nvidia-geforce-rtx-4070-super-12gb-graphics-card",
+      "xbox-wireless-controller",
+      "elgato-stream-deck-mk-2",
+      "autonomous-ergochair-gaming-edition",
+      "hyperx-quadcast-s-usb-microphone",
+      "keychron-q1-pro-custom-mechanical-keyboard",
+      "lian-li-lancool-216-argb-mid-tower-case",
+      "steelseries-arctis-nova-pro-wireless-headset"
+    ],
+    "gv_best_sellers_products": [
+      "amd-ryzen-5-7600x-processor",
+      "amd-ryzen-7-7800x3d-processor",
+      "intel-core-i5-14600k-processor",
+      "intel-core-i7-14700k-processor",
+      "corsair-icue-h150i-elite-360mm-liquid-cpu-cooler",
+      "corsair-vengeance-32gb-ddr5-6000-ram-kit"
+    ],
+    "gv_trending_products": [
+      "xbox-wireless-controller",
+      "sony-dualsense-wireless-controller",
+      "steelseries-aerox-5-wireless-gaming-mouse",
+      "steelseries-arctis-nova-pro-wireless-headset",
+      "steelseries-qck-heavy-xxl-mouse-pad"
+    ],
     "sections": {
       "cart-drawer": {
         "type": "cart-drawer",
@@ -27,35 +59,46 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#0e1116",
-          "background_gradient": "linear-gradient(135deg, #0e1116 0%, #1c2128 100%)",
-          "text": "#f4f7fb",
-          "accent": "#b6f628",
-          "button_bg": "#b6f628",
-          "button_text": "#0e1116",
-          "button_border": "#b6f628"
+          "background": "#0b100e",
+          "background_gradient": "linear-gradient(135deg, #0b100e 0%, #141e1a 100%)",
+          "text": "#eef5f0",
+          "accent": "#d4e82a",
+          "button_bg": "#d4e82a",
+          "button_text": "#0b100e",
+          "button_border": "#d4e82a"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#1c2128",
-          "background_gradient": "linear-gradient(145deg, #1c2128 0%, #0e1116 100%)",
-          "text": "#f4f7fb",
-          "accent": "#b6f628",
-          "button_bg": "#b6f628",
-          "button_text": "#0e1116",
-          "button_border": "#f4f7fb"
+          "background": "#141e1a",
+          "background_gradient": "linear-gradient(145deg, #1b2923 0%, #0b100e 100%)",
+          "text": "#eef5f0",
+          "accent": "#d4e82a",
+          "button_bg": "#d4e82a",
+          "button_text": "#0b100e",
+          "button_border": "#2e6f56"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "rgba(0,0,0,0)",
-          "background_gradient": "linear-gradient(124deg, rgba(240, 69, 87, 1), rgba(221, 39, 57, 1) 100%)",
-          "text": "#0e1116",
-          "accent": "rgba(0,0,0,0)",
-          "button_bg": "#0e1116",
-          "button_text": "#b6f628",
-          "button_border": "#1c2128"
+          "background": "#eef5f0",
+          "background_gradient": "linear-gradient(135deg, #eef5f0 0%, #d8e5dd 100%)",
+          "text": "#0b100e",
+          "accent": "#2e6f56",
+          "button_bg": "#0b100e",
+          "button_text": "#d4e82a",
+          "button_border": "#2e6f56"
+        }
+      },
+      "scheme-54c631dd-4d9b-4b7d-a89c-a5fbcbe4652f": {
+        "settings": {
+          "background": "#0b100e",
+          "background_gradient": "linear-gradient(135deg, rgba(11, 16, 14, 1), rgba(20, 30, 26, 1) 100%)",
+          "text": "#eef5f0",
+          "accent": "#d4e82a",
+          "button_bg": "#d4e82a",
+          "button_text": "#0b100e",
+          "button_border": "#d4e82a"
         }
       }
     }
@@ -71,35 +114,35 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#0e1116",
-            "background_gradient": "linear-gradient(135deg, #0e1116 0%, #1c2128 100%)",
-            "text": "#f4f7fb",
-            "accent": "#b6f628",
-            "button_bg": "#b6f628",
-            "button_text": "#0e1116",
-            "button_border": "#b6f628"
+            "background": "#0b100e",
+            "background_gradient": "linear-gradient(135deg, #0b100e 0%, #141e1a 100%)",
+            "text": "#eef5f0",
+            "accent": "#d4e82a",
+            "button_bg": "#d4e82a",
+            "button_text": "#0b100e",
+            "button_border": "#d4e82a"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#1c2128",
-            "background_gradient": "linear-gradient(145deg, #1c2128 0%, #0e1116 100%)",
-            "text": "#f4f7fb",
-            "accent": "#b6f628",
-            "button_bg": "#b6f628",
-            "button_text": "#0e1116",
-            "button_border": "#f4f7fb"
+            "background": "#141e1a",
+            "background_gradient": "linear-gradient(145deg, #1b2923 0%, #0b100e 100%)",
+            "text": "#eef5f0",
+            "accent": "#d4e82a",
+            "button_bg": "#d4e82a",
+            "button_text": "#0b100e",
+            "button_border": "#2e6f56"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#f4f7fb",
-            "background_gradient": "linear-gradient(135deg, #f4f7fb 0%, #e5ebf3 100%)",
-            "text": "#0e1116",
-            "accent": "#1c2128",
-            "button_bg": "#0e1116",
-            "button_text": "#b6f628",
-            "button_border": "#1c2128"
+            "background": "#eef5f0",
+            "background_gradient": "linear-gradient(135deg, #eef5f0 0%, #d8e5dd 100%)",
+            "text": "#0b100e",
+            "accent": "#2e6f56",
+            "button_bg": "#0b100e",
+            "button_text": "#d4e82a",
+            "button_border": "#2e6f56"
           }
         }
       }

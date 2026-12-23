@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "tab-products",
+      "settings": { "tab_id": "trending_products", "heading": "Trending Products", "color_scheme": "scheme-1" }
+    }
+  },
+  "order": ["main"]
+}

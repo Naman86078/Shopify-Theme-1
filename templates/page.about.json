@@ -13,6 +13,7 @@
       "type": "hero-banner",
       "name": "Hero banner",
       "settings": {
+        "color_scheme": "",
         "banner": "shopify://shop_images/698583.png",
         "heading_text": "KNOW MORE ABOUT US",
         "description_text": "",
@@ -30,28 +31,26 @@
       "blocks": {
         "caption": {
           "type": "caption",
-          "disabled": true,
           "settings": {
-            "caption": "<p>BUILT FOR PLAYERS</p>"
+            "caption": "<p>THE STORY BEHIND THE VAULT</p>"
           }
         },
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "<p>Precision Gear. Zero Compromise.</p>"
+            "heading": "<p>BUILT FOR GAMERS. DRIVEN BY PASSION.</p>"
           }
         },
         "sub_heading": {
           "type": "sub_heading",
-          "disabled": true,
           "settings": {
-            "sub_heading": "<p>Engineered for speed, durability, and competitive setups.</p>"
+            "sub_heading": "<p>More Than Gear. It's Your Game, Your Identity.</p>"
           }
         },
         "description": {
           "type": "description",
           "settings": {
-            "description": "<p>Welcome to <strong>GamingVault</strong>, your ultimate destination for gaming gear and PC components. We believe every gamer deserves the right equipment to play better, perform faster, and enjoy every moment of the game. From high-performance graphics cards and powerful processors to mechanical keyboards, precision gaming mice, immersive headsets, and ergonomic gaming chairs, GamingVault brings together the essential gear you need to build your dream setup. Whether you're a casual player, a competitive esports enthusiast, a dedicated streamer, or a PC-building enthusiast, we're here to help you find the right tools for your gaming journey.</p>"
+            "description": "<p>GamingVault was built around one thing: the passion for gaming. From powerful graphics cards and precision peripherals to immersive headsets and must-have accessories, we're here to help you create a setup that matches your ambition.<br/><br/>Whether you're a competitive player, a dedicated streamer, or someone who simply loves gaming, your setup should reflect the way you play. That's why we bring together gaming essentials that help you explore your options, upgrade your experience, and make every session count.<br/><br/>Your setup. Your style. Your next level. Welcome to GamingVault.</p>"
           }
         },
         "buttons": {

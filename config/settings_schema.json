@@ -170,5 +170,38 @@
         "info": "Will be scaled down to 32 x 32px"
       }
     ]
+  },
+  {
+    "name": "GamingVault tab products",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "These shared product lists power both the homepage tabs and their View All pages."
+      },
+      {
+        "type": "product_list",
+        "id": "gv_new_arrivals_products",
+        "label": "New Arrivals products",
+        "limit": 50
+      },
+      {
+        "type": "product_list",
+        "id": "gv_featured_products",
+        "label": "Featured Products",
+        "limit": 50
+      },
+      {
+        "type": "product_list",
+        "id": "gv_best_sellers_products",
+        "label": "Best Sellers products",
+        "limit": 50
+      },
+      {
+        "type": "product_list",
+        "id": "gv_trending_products",
+        "label": "Trending Products",
+        "limit": 50
+      }
+    ]
   }
 ]

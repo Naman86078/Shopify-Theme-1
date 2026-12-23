@@ -14,14 +14,16 @@
     "announcement-bar": {
       "type": "announcement-bar",
       "settings": {
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "text": "Free Delivery At  ₹999 | YOUR GAME. YOUR RULES."
       }
     },
     "main": {
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "color_scheme": "scheme-3"
+        "logo": "shopify://shop_images/Neon_Vault_Gaming_Emblem.png",
+        "color_scheme": "scheme-1"
       }
     }
   },

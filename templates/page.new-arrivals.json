@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "tab-products",
+      "settings": { "tab_id": "new_arrivals", "heading": "New Arrivals", "color_scheme": "scheme-1" }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "tab-products",
+      "settings": { "tab_id": "featured_products", "heading": "Featured Products", "color_scheme": "scheme-1" }
+    }
+  },
+  "order": ["main"]
+}
