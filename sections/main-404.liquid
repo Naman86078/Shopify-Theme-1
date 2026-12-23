@@ -1,3 +1,4 @@
+{% comment %} START: 404 Error Section - Heading, message, and link back to all products {% endcomment %}
 <section class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection">
   <div class="page-width gv-collection__header">
     <h1>{{ section.settings.heading | escape }}</h1>
@@ -7,7 +8,9 @@
     </a>
   </div>
 </section>
+{% comment %} END: 404 Error Section {% endcomment %}
 
+{% comment %} START: Section Schema {% endcomment %}
 {% schema %}
 {
   "name": "404 page",
@@ -40,3 +43,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

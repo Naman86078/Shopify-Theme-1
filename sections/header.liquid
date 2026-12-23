@@ -1,3 +1,4 @@
+{% comment %} START: Header Setup Variables - Loads menu, logo override/global logo, and logo dimensions {% endcomment %}
 {%- liquid
   assign menu = section.settings.menu
   assign active_logo = section.settings.logo | default: settings.logo
@@ -5,8 +6,12 @@
   assign logo_width_2x = logo_width | times: 2
   assign logo_height = logo_width | times: 78 | divided_by: 140 | round
 -%}
+{% comment %} END: Header Setup Variables {% endcomment %}
+
+{% comment %} START: Header Wrapper - Applies selected color scheme and layout container {% endcomment %}
 <div class="color-scheme color-{{ section.settings.color_scheme.id }} header py-2">
   <div class="header__inner page-width flex-between">
+    {% comment %} START: Store Logo - Uses section override, global logo, or fallback assets/logo.png {% endcomment %}
     <a
       href="{{ routes.root_url }}"
       class="header__logo"
@@ -24,6 +29,9 @@
         >
       {% endif %}
     </a>
+    {% comment %} END: Store Logo {% endcomment %}
+
+    {% comment %} START: Desktop Primary Navigation - Supports up to 3-level nested dropdown menus {% endcomment %}
     <nav class="primary-navigation small-hide" aria-label="Primary navigation">
       <ul class="menu flex-wrap">
         {% for link in menu.links %}
@@ -63,6 +71,9 @@
         {% endfor %}
       </ul>
     </nav>
+    {% comment %} END: Desktop Primary Navigation {% endcomment %}
+
+    {% comment %} START: Mobile Navigation Drawer - Hamburger toggle, overlay, and slide-in nested menu {% endcomment %}
     <mobile-nav>
       <button
         type="button"
@@ -120,6 +131,9 @@
         <small>Made by Naman bansal THE GAMER</small>
       </nav>
     </mobile-nav>
+    {% comment %} END: Mobile Navigation Drawer {% endcomment %}
+
+    {% comment %} START: Header Action Icons - Search, Account (if enabled), and Cart drawer trigger with count badge {% endcomment %}
     <div class="header__icons">
       <a href="{{ routes.search_url }}" class="header__icon" aria-label="Search">
         {% render 'icons', icon_name: 'search', icon_size: 20 %}
@@ -142,9 +156,12 @@
         {% endif %}
       </a>
     </div>
+    {% comment %} END: Header Action Icons {% endcomment %}
   </div>
 </div>
+{% comment %} END: Header Wrapper {% endcomment %}
 
+{% comment %} START: Desktop Dropdown Script - Closes open nav dropdowns on Escape or outside click {% endcomment %}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const primaryNav = document.querySelector('.primary-navigation');
@@ -168,7 +185,9 @@
     }
   });
 </script>
+{% comment %} END: Desktop Dropdown Script {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for menu, logo override, and color scheme {% endcomment %}
 {% schema %}
 {
   "name": "Header",
@@ -194,3 +213,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

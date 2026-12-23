@@ -1,15 +1,19 @@
+{% comment %} START: Slide-Over Cart Drawer - Controlled by <cart-drawer> custom element in assets/component.js {% endcomment %}
 <cart-drawer id="CartDrawer" class="gv-cart-drawer color-scheme color-scheme-1" aria-hidden="true">
   <div class="gv-cart-drawer__overlay" data-cart-close></div>
 
   <div class="gv-cart-drawer__panel" role="dialog" aria-modal="true" aria-label="Shopping cart">
     <div class="gv-cart-drawer__inner">
+      {% comment %} START: Cart Header - Title with item count and close button {% endcomment %}
       <div class="gv-cart-drawer__header">
         <h2>{{ 'cart.general.cart_title' | t }} ({{ cart.item_count }})</h2>
         <button type="button" class="gv-cart-drawer__close" data-cart-close aria-label="Close cart">
           {% render 'icons', icon_name: 'close', icon_size: 20 %}
         </button>
       </div>
+      {% comment %} END: Cart Header {% endcomment %}
 
+      {% comment %} START: Cart Items & Footer - Shows line items, quantity controls, subtotal, or empty state {% endcomment %}
       {% if cart.item_count > 0 %}
         <div class="gv-cart-drawer__items">
           {% for item in cart.items %}
@@ -76,13 +80,17 @@
           </a>
         </div>
       {% endif %}
+      {% comment %} END: Cart Items & Footer {% endcomment %}
     </div>
   </div>
 </cart-drawer>
+{% comment %} END: Slide-Over Cart Drawer {% endcomment %}
 
+{% comment %} START: Section Schema {% endcomment %}
 {% schema %}
 {
   "name": "Cart drawer",
   "settings": []
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

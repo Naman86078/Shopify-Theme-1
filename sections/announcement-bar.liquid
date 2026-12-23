@@ -1,9 +1,12 @@
+{% comment %} START: Announcement Bar - Displays top promotional banner text {% endcomment %}
 <div class="color-scheme color-{{ section.settings.color_scheme.id }} announcement-bar py-2 text-center">
   <div class="announcement-bar__inner page-width">
     <p>YOUR GAME. YOUR RULES.</p>
   </div>
 </div>
+{% comment %} END: Announcement Bar {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor color scheme setting {% endcomment %}
 {% schema %}
 {
   "name": "Announcement bar",
@@ -18,3 +21,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

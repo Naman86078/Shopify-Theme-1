@@ -1,8 +1,11 @@
+{% comment %} START: Product Setup Variables - Selects active variant and featured image {% endcomment %}
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
   assign featured_image = current_variant.featured_image | default: product.featured_image
 -%}
+{% comment %} END: Product Setup Variables {% endcomment %}
 
+{% comment %} START: Product Section Wrapper - Applies color scheme and top/bottom padding variables {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-product"
   style="
@@ -11,6 +14,7 @@
   "
 >
   <div class="gv-product__inner page-width">
+    {% comment %} START: Product Media Gallery - Main product image and clickable thumbnail switcher {% endcomment %}
     <div class="gv-product__media">
       <div class="gv-product__main-image">
         {% if featured_image != blank %}
@@ -35,14 +39,19 @@
         </div>
       {% endif %}
     </div>
+    {% comment %} END: Product Media Gallery {% endcomment %}
 
+    {% comment %} START: Product Info Column - Vendor, title, price, form, and description {% endcomment %}
     <div class="gv-product__info">
+      {% comment %} START: Product Vendor & Title {% endcomment %}
       {% if section.settings.show_vendor and product.vendor != blank %}
         <p class="gv-product__vendor">{{ product.vendor | escape }}</p>
       {% endif %}
 
       <h1 class="gv-product__title">{{ product.title | escape }}</h1>
+      {% comment %} END: Product Vendor & Title {% endcomment %}
 
+      {% comment %} START: Product Price & Compare-At Price {% endcomment %}
       <div class="gv-product__price-wrap">
         <span class="gv-product__price" id="GvProductPrice">
           {{ current_variant.price | money }}
@@ -59,7 +68,9 @@
           {% endif %}
         </s>
       </div>
+      {% comment %} END: Product Price & Compare-At Price {% endcomment %}
 
+      {% comment %} START: Product Form - Variant selector, quantity stepper, Add to Cart, and Buy It Now {% endcomment %}
       {% form 'product', product, class: 'gv-product__form' %}
         {% unless product.has_only_default_variant %}
           <div class="gv-product__field">
@@ -86,6 +97,7 @@
           <input type="hidden" name="id" value="{{ current_variant.id }}">
         {% endunless %}
 
+        {% comment %} START: Quantity Stepper - Minus/plus buttons synced with quantity input {% endcomment %}
         <div class="gv-product__field gv-product__qty">
           <label for="GvProductQty">{{ 'products.product.quantity' | t }}</label>
           <div class="gv-product__stepper">
@@ -100,7 +112,9 @@
             <button type="button" data-qty-step="1" aria-label="Increase quantity">+</button>
           </div>
         </div>
+        {% comment %} END: Quantity Stepper {% endcomment %}
 
+        {% comment %} START: Action Buttons - Add to Cart and optional dynamic Buy It Now button {% endcomment %}
         <div class="gv-product__buttons">
           <button
             type="submit"
@@ -121,17 +135,24 @@
             {{ form | payment_button }}
           {% endif %}
         </div>
+        {% comment %} END: Action Buttons {% endcomment %}
       {% endform %}
+      {% comment %} END: Product Form {% endcomment %}
 
+      {% comment %} START: Product Description {% endcomment %}
       {% if product.description != blank %}
         <div class="gv-product__description rte">
           {{ product.description }}
         </div>
       {% endif %}
+      {% comment %} END: Product Description {% endcomment %}
     </div>
+    {% comment %} END: Product Info Column {% endcomment %}
   </div>
 </section>
+{% comment %} END: Product Section Wrapper {% endcomment %}
 
+{% comment %} START: Product Interaction Script - Quantity stepper, thumbnail switcher, and variant updater {% endcomment %}
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const mainImg = document.getElementById('GvProductMainImage');
@@ -185,7 +206,9 @@
     }
   });
 </script>
+{% comment %} END: Product Interaction Script {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for color scheme, vendor, Buy It Now, and spacing {% endcomment %}
 {% schema %}
 {
   "name": "Product details",
@@ -232,3 +255,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

@@ -1,3 +1,4 @@
+{% comment %} START: Featured Collection Wrapper - Displays eyebrow, heading, product cards, and Explore button {% endcomment %}
 <section class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-featured-collection">
   <div class="gv-featured-collection__inner">
     <p class="gv-featured-collection__eyebrow">LEVEL UP YOUR SETUP</p>
@@ -5,6 +6,7 @@
     {% assign featured_collection = section.settings.collection %}
 
     {% if featured_collection != blank %}
+      {% comment %} START: Featured Product Grid - Cards with View Details and Add to Cart buttons {% endcomment %}
       <div class="gv-product-grid">
         {% for product in featured_collection.products limit: section.settings.products_to_show %}
           <div class="gv-product-card">
@@ -49,13 +51,16 @@
           <p>No products found in this collection.</p>
         {% endfor %}
       </div>
+      {% comment %} END: Featured Product Grid {% endcomment %}
       <a class="gv-collection-button" href="{{ routes.collections_url }}"> Explore collection </a>
     {% else %}
       <p>Select a collection in the theme editor</p>
     {% endif %}
   </div>
 </section>
+{% comment %} END: Featured Collection Wrapper {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for heading, collection, count, and color scheme {% endcomment %}
 {% schema %}
 {
   "name": "GV Featured Collection",
@@ -94,3 +99,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

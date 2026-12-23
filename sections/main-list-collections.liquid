@@ -1,3 +1,4 @@
+{% comment %} START: Collections List Section - Renders paginated grid of all store collections {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
   style="
@@ -46,7 +47,9 @@
     {% endpaginate %}
   </div>
 </section>
+{% comment %} END: Collections List Section {% endcomment %}
 
+{% comment %} START: Section Schema {% endcomment %}
 {% schema %}
 {
   "name": "Collections list",
@@ -96,3 +99,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

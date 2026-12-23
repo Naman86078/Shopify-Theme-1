@@ -1,3 +1,4 @@
+{% comment %} START: About Us Section Wrapper - Applies color scheme and padding variables {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-page"
   style="
@@ -6,6 +7,7 @@
   "
 >
   <div class="gv-page__inner page-width">
+    {% comment %} START: About Us Content - Eyebrow, page title, and rich text content {% endcomment %}
     {% if section.settings.eyebrow != blank %}
       <p class="gv-page__eyebrow">{{ section.settings.eyebrow | escape }}</p>
     {% endif %}
@@ -15,9 +17,12 @@
         {{ page.content }}
       </div>
     {% endif %}
+    {% comment %} END: About Us Content {% endcomment %}
   </div>
 </section>
+{% comment %} END: About Us Section Wrapper {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for About Us page {% endcomment %}
 {% schema %}
 {
   "name": "About Us page",
@@ -63,3 +68,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

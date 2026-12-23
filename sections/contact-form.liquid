@@ -1,3 +1,4 @@
+{% comment %} START: Contact Section Wrapper - Applies color scheme and padding variables {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-contact"
   style="
@@ -6,6 +7,7 @@
   "
 >
   <div class="gv-contact__inner page-width">
+    {% comment %} START: Contact Header - Eyebrow, heading, and description {% endcomment %}
     <div class="gv-contact__header">
       {% if section.settings.eyebrow != blank %}
         <p class="gv-contact__eyebrow">{{ section.settings.eyebrow | escape }}</p>
@@ -19,7 +21,9 @@
         <p class="gv-contact__desc">{{ section.settings.description | escape }}</p>
       {% endif %}
     </div>
+    {% comment %} END: Contact Header {% endcomment %}
 
+    {% comment %} START: Contact Form Card - Shopify native contact form with status alerts {% endcomment %}
     <div class="gv-contact__card">
       {% form 'contact', class: 'gv-contact__form' %}
         {% if form.posted_successfully? %}
@@ -86,9 +90,12 @@
         <button type="submit" class="btn btn-primary gv-contact__submit">Send message</button>
       {% endform %}
     </div>
+    {% comment %} END: Contact Form Card {% endcomment %}
   </div>
 </section>
+{% comment %} END: Contact Section Wrapper {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for contact page {% endcomment %}
 {% schema %}
 {
   "name": "Contact form",
@@ -146,3 +153,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

@@ -1,3 +1,4 @@
+{% comment %} START: Search Section Wrapper - Applies color scheme, padding, and margin variables {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-search"
   style="
@@ -8,6 +9,7 @@
   "
 >
   <div class="gv-search__inner page-width">
+    {% comment %} START: Search Input Form - Submits GET query to Shopify native search route {% endcomment %}
     <div class="gv-search__header">
       <h1>{{ section.settings.heading | escape }}</h1>
       <form action="{{ routes.search_url }}" method="get" role="search" class="gv-search__form">
@@ -22,7 +24,9 @@
         <button type="submit" class="btn btn-primary">{{ 'search.submit' | t }}</button>
       </form>
     </div>
+    {% comment %} END: Search Input Form {% endcomment %}
 
+    {% comment %} START: Search Results Area - Filters toolbar, product/article cards, and pagination {% endcomment %}
     {% if search.performed %}
       {% assign sort_by = search.sort_by | default: search.default_sort_by %}
 
@@ -314,8 +318,10 @@
         {% endif %}
       {% endpaginate %}
     {% endif %}
+    {% comment %} END: Search Results Area {% endcomment %}
   </div>
 </section>
+{% comment %} END: Search Section Wrapper {% endcomment %}
 
 {% comment %} START: Search Company & Product Type Filter Script {% endcomment %}
 <script>
@@ -349,6 +355,7 @@
 </script>
 {% comment %} END: Search Company & Product Type Filter Script {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for search page {% endcomment %}
 {% schema %}
 {
   "name": "Search results",
@@ -409,3 +416,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

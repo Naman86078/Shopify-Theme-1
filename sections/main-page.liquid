@@ -1,3 +1,4 @@
+{% comment %} START: Default Page Section - Renders standard Shopify page title and content {% endcomment %}
 <section
   class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-collection"
   style="
@@ -14,7 +15,9 @@
     {% endif %}
   </div>
 </section>
+{% comment %} END: Default Page Section {% endcomment %}
 
+{% comment %} START: Section Schema {% endcomment %}
 {% schema %}
 {
   "name": "Page content",
@@ -49,3 +52,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

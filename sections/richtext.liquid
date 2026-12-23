@@ -1,3 +1,4 @@
+{% comment %} START: Rich Text Section Wrapper - Applies outer/inner color schemes and spacing variables {% endcomment %}
 <div
   class="color-scheme color-{{ section.settings.section_bg.id }} richtext page-width page-width--full"
   style="
@@ -9,6 +10,7 @@
   <div class="color-scheme color-{{ section.settings.inner_bg.id }} richtext__inner page-width">
     <div class="richtext__content">
       <h1>{{ 'general.welcome_message' | t }}</h1>
+      {% comment %} START: Dynamic Content Blocks - Renders caption, heading, sub_heading, description, and buttons {% endcomment %}
       {% for block in section.blocks %}
         <div class="richtext__blocks" {{ block.shopify_attributes }}>
           {% case block.type %}
@@ -44,10 +46,13 @@
           {% endcase %}
         </div>
       {% endfor %}
+      {% comment %} END: Dynamic Content Blocks {% endcomment %}
     </div>
   </div>
 </div>
+{% comment %} END: Rich Text Section Wrapper {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings and block definitions {% endcomment %}
 {% schema %}
 {
   "name": "t:sections.richtext.name",
@@ -216,3 +221,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

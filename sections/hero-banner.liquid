@@ -1,10 +1,13 @@
+{% comment %} START: Hero Banner Setup Variables - Loads width toggle, image, heading, and description {% endcomment %}
 {%- liquid
   assign full_width_section = section.settings.full_width_section
   assign banner = section.settings.banner
   assign heading_text = section.settings.heading_text
   assign description_text = section.settings.description_text
 -%}
+{% comment %} END: Hero Banner Setup Variables {% endcomment %}
 
+{% comment %} START: Hero Banner Wrapper - Applies spacing, margin, and image focal position CSS variables {% endcomment %}
 <div
   class="hero-banner page-width{% if full_width_section %} page-width--full{% endif %}"
   style="
@@ -16,6 +19,7 @@
     --image-pos-y: {{ section.settings.image_position_y }}%;
   "
 >
+  {% comment %} START: Banner Background Image - Renders uploaded banner or placeholder SVG {% endcomment %}
   <div class="hero-banner__image image-wrapper">
     {% if banner != blank %}
       {{ banner | image_url: width: 1920 | image_tag }}
@@ -23,12 +27,18 @@
       {{ 'hero-apparel-1' | placeholder_svg_tag }}
     {% endif %}
   </div>
+  {% comment %} END: Banner Background Image {% endcomment %}
+
+  {% comment %} START: Banner Text Overlay - Displays heading and description over banner {% endcomment %}
   <div class="hero-banner__text">
     <h2>{{ heading_text }}</h2>
     <p>{{ description_text }}</p>
   </div>
+  {% comment %} END: Banner Text Overlay {% endcomment %}
 </div>
+{% comment %} END: Hero Banner Wrapper {% endcomment %}
 
+{% comment %} START: Section Schema - Theme Editor settings for image, text, spacing, and focal position {% endcomment %}
 {% schema %}
 {
   "name": "Hero banner",
@@ -134,3 +144,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}

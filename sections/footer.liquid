@@ -1,6 +1,8 @@
+{% comment %} START: Footer Section Wrapper - Applies color scheme and grid container {% endcomment %}
 <div class="color-scheme color-{{ section.settings.color_scheme.id | default: 'scheme-1' }} gv-footer">
   <div class="gv-footer__inner page-width">
     <div class="gv-footer__grid">
+      {% comment %} START: Brand Column - Logo, description, and optional social links {% endcomment %}
       {%- liquid
         assign footer_logo_width = settings.logo_width | default: 160
         assign footer_logo_2x = footer_logo_width | times: 2
@@ -48,7 +50,9 @@
           </ul>
         {% endif %}
       </div>
+      {% comment %} END: Brand Column {% endcomment %}
 
+      {% comment %} START: Footer Menu & Category Blocks - Renders link_list and dynamic category_list columns {% endcomment %}
       {% for block in section.blocks %}
         <div
           class="gv-footer__col{% if block.type == 'category_list' %} gv-footer__col--categories{% endif %}"
@@ -86,7 +90,9 @@
           {% endcase %}
         </div>
       {% endfor %}
+      {% comment %} END: Footer Menu & Category Blocks {% endcomment %}
 
+      {% comment %} START: Newsletter Signup Form - Customer newsletter subscription form {% endcomment %}
       {% if section.settings.show_newsletter %}
         <div class="gv-footer__newsletter">
           {% if section.settings.newsletter_heading != blank %}
@@ -113,8 +119,10 @@
           {% endform %}
         </div>
       {% endif %}
+      {% comment %} END: Newsletter Signup Form {% endcomment %}
     </div>
 
+    {% comment %} START: Footer Bottom Bar - Copyright, policies, language selector, and payment icons {% endcomment %}
     <div class="gv-footer__bottom">
       <p>
         &copy; {{ 'now' | date: '%Y' }}
@@ -159,10 +167,12 @@
         {% endif %}
       </div>
     </div>
+    {% comment %} END: Footer Bottom Bar {% endcomment %}
   </div>
 </div>
+{% comment %} END: Footer Section Wrapper {% endcomment %}
 
-{% comment %} Schema Started {% endcomment %}
+{% comment %} START: Section Schema - Theme Editor settings and blocks {% endcomment %}
 {% schema %}
 {
   "name": "Footer",
@@ -267,3 +277,4 @@
   ]
 }
 {% endschema %}
+{% comment %} END: Section Schema {% endcomment %}
